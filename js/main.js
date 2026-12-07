@@ -78,11 +78,12 @@
   }
   function contorno(a, t) {
     // forma irregular da logo: cresce de um lado, recua do outro, e respira com o tempo
-    return 0.60
-      + 0.150 * Math.sin(3 * a + 0.9 + t * 0.22)
-      + 0.095 * Math.sin(5 * a - 1.3 - t * 0.31)
-      + 0.060 * Math.sin(2 * a + 2.1 + t * 0.13)
-      + 0.030 * Math.sin(9 * a + t * 0.9);
+    return 0.54
+      + 0.170 * Math.sin(3 * a + 0.9 + t * 0.62)
+      + 0.120 * Math.sin(5 * a - 1.3 - t * 0.85)
+      + 0.085 * Math.sin(2 * a + 2.1 + t * 0.41)
+      + 0.070 * Math.sin(7 * a - 0.4 + t * 1.30)
+      + 0.045 * Math.sin(11 * a + t * 2.10);
   }
   function desenhar(agora) {
     var t = (agora - t0) / 1000, w = cv.width, h = cv.height, cx = w / 2, cy = h / 2;
@@ -115,8 +116,8 @@
       var lado = Math.abs((i / N) * 2 - 1);           // espelha os dois lados, sem emenda no topo
       var faixa = esp ? esp[2 + Math.floor(Math.pow(lado, 1.6) * 110)] / 255 : 0;
       var onda = esp ? (fundo.forma[Math.floor(lado * 900)] - 128) / 128 : 0;
-      var forma = contorno(a, semMovimento ? 0 : t) * (1 - 0.22 * ativo + 0.28 * nivel) + (0.16 * faixa + 0.14 * onda) * ativo;
-      var rr = r0 + (R * 0.96 - r0) * Math.min(1, forma);
+      var forma = contorno(a, semMovimento ? 0 : t) * (1 - 0.24 * ativo + 0.45 * nivel) + (0.26 * faixa + 0.22 * onda) * ativo;
+      var rr = r0 + (R * 0.96 - r0) * Math.max(0.10, Math.min(1, forma));
       var c = Math.cos(a), s = Math.sin(a);
       ctx.moveTo(cx + c * r0, cy + s * r0); ctx.lineTo(cx + c * rr, cy + s * rr);
     }
@@ -139,14 +140,14 @@
      entra no primeiro gesto da pessoa e o botão "Som" liga e desliga quando quiser. */
   var btnSom = document.getElementById("btnSom"), btnOuvir = document.getElementById("btnOuvir");
   var rotuloOuvir = btnOuvir.querySelector(".ouvir__texto");
-  var FUSAO = 4, VOLUME = 0.32;
+  var FUSAO = 4, VOLUME = 0.9;
   var fundo = { buffer: null, carregando: null, ligado: false, ganho: null, relogio: null, proximo: 0, analisador: null, dados: null, fontes: [] };
   var somDesligado = false;
   try { somDesligado = localStorage.getItem("medita-som") === "off"; } catch (e) {}
 
   function contexto() {
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === "suspended") audio.resume();
+    if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.onstatechange = marcarBotao; }
+    if (audio.state !== "running") audio.resume().catch(function () {});
     return audio;
   }
   function carregarFundo() {
@@ -181,11 +182,13 @@
       Math.max(0, (fundo.proximo - ac.currentTime - 6) * 1000));
   }
   function marcarBotao() {
-    btnSom.setAttribute("aria-pressed", String(fundo.ligado));
-    btnSom.classList.toggle("ligado", fundo.ligado);
-    btnSom.querySelector(".som__texto").textContent = fundo.ligado ? "Som ligado" : "Ligar som";
-    rotuloOuvir.textContent = fundo.ligado ? "Pausar o som" : "Ouvir o som";
-    btnOuvir.setAttribute("aria-pressed", String(fundo.ligado));
+    // só mostra "ligado" quando o som está saindo de verdade
+    var tocando = fundo.ligado && !!audio && audio.state === "running";
+    btnSom.setAttribute("aria-pressed", String(tocando));
+    btnSom.classList.toggle("ligado", tocando);
+    btnSom.querySelector(".som__texto").textContent = tocando ? "Som ligado" : "Ligar som";
+    rotuloOuvir.textContent = tocando ? "Pausar o som" : "Ouvir o som";
+    btnOuvir.setAttribute("aria-pressed", String(tocando));
   }
   function ligarFundo() {
     if (fundo.ligado) return;
@@ -222,24 +225,29 @@
       setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 1500);
     }
   }
+  // no iPhone, a chave de silencioso cala este tipo de som; isto pede para tocar como música
+  function comoMusica() { try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} }
+  function acordar() { comoMusica(); if (audio && audio.state !== "running") audio.resume().catch(function () {}); }
   function alternarSom() {
-    if (fundo.ligado) desligarFundo(); else ligarFundo();
+    // se o navegador ainda segurava o som, o clique só destrava: não desliga
+    if (fundo.ligado && audio && audio.state !== "running") { acordar(); return; }
+    if (fundo.ligado) desligarFundo(); else { comoMusica(); ligarFundo(); }
     try { localStorage.setItem("medita-som", fundo.ligado ? "on" : "off"); } catch (e) {}
   }
   [btnSom, btnOuvir, document.getElementById("btnTocar")].forEach(function (b) { b.addEventListener("click", alternarSom); });
-  // entra sozinho no primeiro toque, a menos que a pessoa já tenha desligado antes
-  function primeiroGesto(ev) {
-    document.removeEventListener("pointerdown", primeiroGesto);
-    document.removeEventListener("keydown", primeiroGesto);
-    if (somDesligado || (ev.target && ev.target.closest && ev.target.closest("#btnSom, #btnOuvir, #btnTocar"))) return;
-    ligarFundo();
+  // entra sozinho: tenta ao abrir a página e, se o navegador segurar, no primeiro toque,
+  // clique ou tecla (no celular só o fim do toque libera o som, por isso vários eventos)
+  function gesto(ev) {
+    if (ev.target && ev.target.closest && ev.target.closest("#btnSom, #btnOuvir, #btnTocar")) return;
+    if (fundo.ligado) { acordar(); return; }
+    if (!somDesligado && !gesto.feito) { gesto.feito = true; comoMusica(); ligarFundo(); }
   }
-  document.addEventListener("pointerdown", primeiroGesto);
-  document.addEventListener("keydown", primeiroGesto);
+  ["pointerup", "touchend", "click", "keydown"].forEach(function (tipo) { document.addEventListener(tipo, gesto, { passive: true }); });
+  if (!somDesligado) { gesto.feito = true; ligarFundo(); }
   // silencia quando a aba sai de vista
   document.addEventListener("visibilitychange", function () {
     if (!audio || !fundo.ligado) return;
-    if (document.hidden) audio.suspend(); else audio.resume();
+    if (document.hidden) audio.suspend(); else audio.resume().catch(function () {});
   });
 
   document.getElementById("ano").textContent = new Date().getFullYear();
