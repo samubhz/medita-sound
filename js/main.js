@@ -186,7 +186,7 @@
     var tocando = fundo.ligado && !!audio && audio.state === "running";
     btnSom.setAttribute("aria-pressed", String(tocando));
     btnSom.classList.toggle("ligado", tocando);
-    btnSom.querySelector(".som__texto").textContent = tocando ? "Som ligado" : "Ligar som";
+    btnSom.querySelector(".som__texto").textContent = tocando ? "Desligar som" : "Ligar som";
     rotuloOuvir.textContent = tocando ? "Pausar o som" : "Ouvir o som";
     btnOuvir.setAttribute("aria-pressed", String(tocando));
   }
@@ -224,6 +224,12 @@
       g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 1.2);
       setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 1500);
     }
+    // corte seco depois do fade: para tudo, mesmo que alguma fonte não tenha obedecido ao stop
+    setTimeout(function () {
+      if (fundo.ligado || !audio) return;
+      parar.forEach(function (f) { try { f.disconnect(); } catch (e) {} });
+      audio.suspend().catch(function () {});
+    }, 1400);
   }
   // no iPhone, a chave de silencioso cala este tipo de som; isto pede para tocar como música
   function comoMusica() { try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} }
