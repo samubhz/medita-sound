@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medita Sound · Experiências sonoras e Sound Healing</title>
+  <meta name="description" content="Medita Sound: experiências sonoras e Sound Healing para hotéis, spas, equipes e eventos. Bem-estar em diferentes espaços e contextos.">
+  <meta name="theme-color" content="#61354C">
+  <link rel="icon" href="assets/simbolo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <a class="topo__marca" href="#inicio" aria-label="Medita Sound, início">
+      <img src="assets/simbolo.svg" alt="" width="34" height="40">
+      <img class="topo__nome" src="assets/nome.svg" alt="Medita Sound" width="150" height="18">
+    </a>
+    <button class="topo__menu" id="btnMenu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+    <nav class="topo__nav" id="nav" aria-label="Principal">
+      <a href="#sound-healing">Sound Healing</a>
+      <a href="#experiencias">Experiências</a>
+      <a href="#para-quem">Para quem</a>
+      <a href="#sobre">Sobre</a>
+      <a class="botao botao--linha" href="#contato">Fale com a gente</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ INÍCIO ============ -->
+    <section class="inicio" id="inicio">
+      <div class="arcos arcos--inicio" aria-hidden="true"></div>
+      <div class="inicio__centro">
+        <div class="aura" id="aura">
+          <canvas id="auraCanvas" aria-hidden="true"></canvas>
+          <img class="aura__figura" src="assets/figura.svg" alt="">
+          <button class="aura__tocar" id="btnTocar" type="button" aria-label="Tocar a tigela: ouvir um som">
+            <span class="sr">Tocar a tigela</span>
+          </button>
+        </div>
+        <h1 class="inicio__nome"><img src="assets/nome.svg" alt="Medita Sound" width="420" height="50"></h1>
+        <p class="inicio__frase">Experiências sonoras.</p>
+        <p class="inicio__sub">Bem-estar em diferentes espaços e contextos.</p>
+        <div class="inicio__acoes">
+          <a class="botao" href="#experiencias">Conhecer as experiências</a>
+          <button class="botao botao--linha" id="btnOuvir" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 13a8 8 0 0 0 16 0M2 11h20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 3v3M7.5 4.5l1 2.6M16.5 4.5l-1 2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Tocar a tigela
+          </button>
+        </div>
+      </div>
+      <a class="inicio__rolar" href="#sound-healing" aria-label="Rolar para o conteúdo"><span></span></a>
+    </section>
+
+    <!-- ============ SOUND HEALING ============ -->
+    <section class="faixa faixa--azul sobre-som" id="sound-healing">
+      <div class="arcos arcos--esq" aria-hidden="true"></div>
+      <div class="miolo sobre-som__grade">
+        <div class="revela">
+          <p class="rotulo">Sound Healing</p>
+          <h2 class="titulo">Som, pausa<br>e presença</h2>
+          <span class="fio"></span>
+          <p class="destaque">O som não tem forma, mas tem efeito: vibra, se espalha e muda quem o recebe.</p>
+          <p>No Sound Healing, sons e vibrações de instrumentos terapêuticos conduzem ao relaxamento profundo, favorecem a redução do estresse e podem auxiliar na regulação do sistema nervoso.</p>
+          <p>Não é preciso experiência nem técnica. É deitar, fechar os olhos e deixar o som fazer o caminho.</p>
+          <ul class="tres">
+            <li><strong>Ondas</strong><span>o som que parte de um centro</span></li>
+            <li><strong>Aura</strong><span>o campo de calma em volta do corpo</span></li>
+            <li><strong>Energia</strong><span>a presença que se irradia</span></li>
+          </ul>
+        </div>
+        <figure class="portal revela">
+          <video src="assets/aura-floresta.mp4" poster="assets/img/aura-floresta-poster.jpg" muted loop playsinline preload="none" aria-label="Animação da marca: uma mulher medita na floresta com a aura dourada da Medita Sound"></video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIÊNCIAS ============ -->
+    <section class="experiencias" id="experiencias" aria-labelledby="tExp">
+      <div class="faixa faixa--roxo experiencias__abre">
+        <div class="miolo revela">
+          <p class="rotulo">Experiências</p>
+          <h2 class="titulo" id="tExp">Cada espaço,<br>um jeito de ouvir</h2>
+          <span class="fio"></span>
+          <p class="destaque estreito">Vivências sonoras que se adaptam ao lugar e ao momento: no jardim, no salão, na água.</p>
+        </div>
+      </div>
+      <div id="listaExperiencias"></div>
+    </section>
+
+    <!-- ============ PARA QUEM ============ -->
+    <section class="faixa faixa--roxo para-quem" id="para-quem">
+      <div class="arcos arcos--dir" aria-hidden="true"></div>
+      <div class="miolo">
+        <div class="revela">
+          <p class="rotulo">Para quem</p>
+          <h2 class="titulo">O som vai<br>até você</h2>
+          <span class="fio"></span>
+        </div>
+        <ul class="cartoes">
+          <li class="cartao revela">
+            <span class="cartao__n">01</span>
+            <h3>Hotéis, pousadas e spas</h3>
+            <p>Experiências para integrar a programação de bem-estar e oferecer ao hóspede uma vivência difícil de repetir.</p>
+          </li>
+          <li class="cartao revela">
+            <span class="cartao__n">02</span>
+            <h3>Empresas e equipes</h3>
+            <p>Sessões para cuidar de quem cuida: uma pausa restauradora dentro da rotina de trabalho.</p>
+          </li>
+          <li class="cartao revela">
+            <span class="cartao__n">03</span>
+            <h3>Eventos e retiros</h3>
+            <p>Aberturas, encerramentos e vivências sob medida para grupos, celebrações e encontros.</p>
+          </li>
+          <li class="cartao revela">
+            <span class="cartao__n">04</span>
+            <h3>Nosso espaço</h3>
+            <p>Aulas e vivências regulares em Praia do Forte, na Bahia, em um ambiente preparado para o som.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ A SESSÃO ============ -->
+    <section class="faixa faixa--azul sessao" id="sessao">
+      <div class="miolo sessao__grade">
+        <figure class="foto-degrade foto-degrade--esq revela">
+          <img src="assets/img/tigelas-piscina.webp" alt="Tigelas de metal alinhadas na beira de uma piscina, ao entardecer" loading="lazy" width="720" height="1280">
+        </figure>
+        <div class="revela">
+          <p class="rotulo">A sessão</p>
+          <h2 class="titulo">Como é<br>uma vivência</h2>
+          <span class="fio"></span>
+          <ol class="passos">
+            <li><span>1</span><div><h3>Chegar</h3><p>Você se acomoda, deitado ou sentado, com o conforto que precisar. Luz baixa, silêncio, respiração.</p></div></li>
+            <li><span>2</span><div><h3>Receber</h3><p>Tigelas, gongos e sinos entram aos poucos. O som envolve por todos os lados e o corpo vai soltando.</p></div></li>
+            <li><span>3</span><div><h3>Integrar</h3><p>O som se recolhe, o silêncio volta. Um tempo para retornar devagar e levar a calma com você.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERIA ============ -->
+    <section class="faixa faixa--roxo galeria" aria-labelledby="tGal">
+      <div class="miolo revela">
+        <p class="rotulo">Momentos</p>
+        <h2 class="titulo" id="tGal">O som em cena</h2>
+        <span class="fio"></span>
+      </div>
+      <div class="galeria__trilho" tabindex="0" aria-label="Galeria de fotos, role para o lado">
+        <img src="assets/img/tigelas-mao.webp" alt="Mão tocando uma tigela de metal com um bastão" loading="lazy">
+        <img src="assets/img/dupla-dia.webp" alt="Os condutores da Medita Sound sentados entre tigelas e um gongo" loading="lazy">
+        <img src="assets/img/tenda-1.webp" alt="Sessão à noite dentro de uma tenda vermelha" loading="lazy">
+        <img src="assets/img/gongo-salao.webp" alt="Gongo e instrumentos em um salão com velas" loading="lazy">
+        <img src="assets/img/piscina-noite.webp" alt="Instrumentos iluminados à beira da piscina, à noite" loading="lazy">
+        <img src="assets/img/instrumentos-piscina.webp" alt="Gongo, tigelas e tambor em um deque" loading="lazy">
+        <img src="assets/img/salao-2.webp" alt="Grupo deitado em um salão durante um banho de som" loading="lazy">
+        <img src="assets/img/tenda-3.webp" alt="Participantes em roda em uma vivência noturna" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="faixa faixa--azul sobre" id="sobre">
+      <div class="arcos arcos--esq" aria-hidden="true"></div>
+      <div class="miolo sobre__grade">
+        <div class="revela">
+          <p class="rotulo">Sobre</p>
+          <h2 class="titulo">Quem conduz</h2>
+          <span class="fio"></span>
+          <p class="destaque">A Medita Sound nasce do encontro entre o cuidado, a escuta e o som.</p>
+          <p>Conduzida por Juliana Santos, a Medita Sound leva experiências sonoras a hotéis, equipes, eventos e ao seu próprio espaço em Praia do Forte, na Bahia.</p>
+          <p>Mais do que sessões pontuais, a proposta é contribuir para uma cultura de cuidado que contemple quem cuida e quem é acolhido.</p>
+        </div>
+        <figure class="foto-degrade foto-degrade--dir revela">
+          <img src="assets/img/juliana-salao.webp" alt="Juliana Santos conduzindo uma sessão, de pé entre tigelas e velas" loading="lazy" width="960" height="1280">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="faixa faixa--roxo contato" id="contato">
+      <div class="arcos arcos--centro" aria-hidden="true"></div>
+      <div class="miolo contato__centro revela">
+        <img class="contato__simbolo" src="assets/simbolo.svg" alt="" width="110" height="131">
+        <p class="rotulo">Contato</p>
+        <h2 class="titulo">Vamos levar o som<br>ao seu espaço?</h2>
+        <p class="destaque">Conte como é o lugar e o momento, e a gente desenha a experiência.</p>
+        <div class="inicio__acoes">
+          <a class="botao" id="linkWhats" href="https://wa.me/5571991198081?text=Ol%C3%A1%2C%20Juliana!%20Vim%20pelo%20site%20da%20Medita%20Sound%20e%20quero%20saber%20mais%20sobre%20as%20experi%C3%AAncias." target="_blank" rel="noopener">Conversar no WhatsApp</a>
+        </div>
+        <p class="contato__fone">Juliana Santos · (71) 99119-8081</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img src="assets/nome.svg" alt="Medita Sound" width="170" height="20">
+    <p>Experiências sonoras. Bem-estar em diferentes espaços e contextos.</p>
+    <p class="rodape__fim">© <span id="ano"></span> Medita Sound · Praia do Forte, Bahia</p>
+  </footer>
+
+  <script src="js/experiencias.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
