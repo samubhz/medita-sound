@@ -141,5 +141,98 @@
   document.getElementById("btnTocar").addEventListener("click", tocar);
   document.getElementById("btnOuvir").addEventListener("click", tocar);
 
+  /* ---------- som de fundo: a frequência dos vídeos, em laço contínuo ----------
+     O navegador só deixa o som começar depois de um toque ou clique; por isso ele
+     entra no primeiro gesto da pessoa e o botão "Som" liga e desliga quando quiser. */
+  var btnSom = document.getElementById("btnSom");
+  var FUSAO = 4, VOLUME = 0.32;
+  var fundo = { buffer: null, carregando: null, ligado: false, ganho: null, relogio: null, proximo: 0 };
+  var somDesligado = false;
+  try { somDesligado = localStorage.getItem("medita-som") === "off"; } catch (e) {}
+
+  function contexto() {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+    return audio;
+  }
+  function carregarFundo() {
+    if (fundo.buffer) return Promise.resolve(fundo.buffer);
+    if (!fundo.carregando) {
+      fundo.carregando = fetch("assets/frequencia.m4a")
+        .then(function (r) { if (!r.ok) throw new Error("som"); return r.arrayBuffer(); })
+        .then(function (dados) {
+          return new Promise(function (ok, erro) { contexto().decodeAudioData(dados, ok, erro); });
+        })
+        .then(function (b) { fundo.buffer = b; return b; });
+      fundo.carregando.catch(function () { fundo.carregando = null; });
+    }
+    return fundo.carregando;
+  }
+  // cada volta entra em fusão com o fim da anterior, para o laço não ter emenda
+  function agendarVolta(quando) {
+    if (!fundo.ligado) return;
+    var ac = audio, dur = fundo.buffer.duration;
+    var fonte = ac.createBufferSource(), g = ac.createGain();
+    fonte.buffer = fundo.buffer;
+    g.gain.setValueAtTime(0, quando);
+    g.gain.linearRampToValueAtTime(1, quando + FUSAO);
+    g.gain.setValueAtTime(1, quando + dur - FUSAO);
+    g.gain.linearRampToValueAtTime(0, quando + dur);
+    fonte.connect(g); g.connect(fundo.ganho);
+    fonte.start(quando); fonte.stop(quando + dur + 0.1);
+    fundo.proximo = quando + dur - FUSAO;
+    fundo.relogio = setTimeout(function () { agendarVolta(fundo.proximo); },
+      Math.max(0, (fundo.proximo - ac.currentTime - 6) * 1000));
+  }
+  function marcarBotao() {
+    btnSom.setAttribute("aria-pressed", String(fundo.ligado));
+    btnSom.classList.toggle("ligado", fundo.ligado);
+    btnSom.querySelector(".som__texto").textContent = fundo.ligado ? "Som ligado" : "Ligar som";
+  }
+  function ligarFundo() {
+    if (fundo.ligado) return;
+    fundo.ligado = true; marcarBotao();
+    var ac;
+    try { ac = contexto(); } catch (e) { fundo.ligado = false; marcarBotao(); return; }
+    carregarFundo().then(function () {
+      if (!fundo.ligado || fundo.ganho) return;
+      fundo.ganho = ac.createGain();
+      fundo.ganho.gain.setValueAtTime(0.0001, ac.currentTime);
+      fundo.ganho.gain.exponentialRampToValueAtTime(VOLUME, ac.currentTime + 3);
+      fundo.ganho.connect(ac.destination);
+      agendarVolta(ac.currentTime + 0.05);
+    }).catch(function () { fundo.ligado = false; marcarBotao(); });
+  }
+  function desligarFundo() {
+    if (!fundo.ligado) return;
+    fundo.ligado = false; marcarBotao();
+    clearTimeout(fundo.relogio);
+    var g = fundo.ganho; fundo.ganho = null;
+    if (g && audio) {
+      g.gain.cancelScheduledValues(audio.currentTime);
+      g.gain.setValueAtTime(Math.max(g.gain.value, 0.0001), audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 1.2);
+      setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 1500);
+    }
+  }
+  btnSom.addEventListener("click", function () {
+    if (fundo.ligado) desligarFundo(); else ligarFundo();
+    try { localStorage.setItem("medita-som", fundo.ligado ? "on" : "off"); } catch (e) {}
+  });
+  // entra sozinho no primeiro toque, a menos que a pessoa já tenha desligado antes
+  function primeiroGesto(ev) {
+    document.removeEventListener("pointerdown", primeiroGesto);
+    document.removeEventListener("keydown", primeiroGesto);
+    if (somDesligado || (ev.target && ev.target.closest && ev.target.closest("#btnSom"))) return;
+    ligarFundo();
+  }
+  document.addEventListener("pointerdown", primeiroGesto);
+  document.addEventListener("keydown", primeiroGesto);
+  // silencia quando a aba sai de vista
+  document.addEventListener("visibilitychange", function () {
+    if (!audio || !fundo.ligado) return;
+    if (document.hidden) audio.suspend(); else audio.resume();
+  });
+
   document.getElementById("ano").textContent = new Date().getFullYear();
 })();
