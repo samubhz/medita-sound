@@ -71,7 +71,14 @@
   var cv = document.getElementById("auraCanvas");
   var ctx = cv.getContext("2d");
   var N = 112, ondas = [], visivel = true, t0 = performance.now();
-  var nivel = 0, ativo = 0, ultimaOnda = 0;
+  var nivel = 0, ativo = 0, ultimaOnda = 0, suave = new Float32Array(N), som = null;
+  // movimento medido da trilha (js/trilha.js): volume e 24 faixas de frequência, 20 vezes por segundo
+  var trilha = null;
+  (function () {
+    var T = window.TRILHA; if (!T || !window.atob) return;
+    function bytes(b64) { var bin = atob(b64), u = new Uint8Array(bin.length); for (var k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k); return u; }
+    trilha = { fps: T.fps, faixas: T.faixas, quadros: T.quadros, nivel: bytes(T.nivel), dados: bytes(T.dados) };
+  })();
   function ajustar() {
     var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
@@ -89,18 +96,17 @@
     var t = (agora - t0) / 1000, w = cv.width, h = cv.height, cx = w / 2, cy = h / 2;
     var R = Math.min(w, h) / 2, r0 = R * 0.262;
     ctx.clearRect(0, 0, w, h);
-    // escuta a trilha: o volume geral abre a aura e cada faixa de frequência puxa um grupo de raios
-    var esp = null, alvo = 0;
-    if (fundo && fundo.analisador) {
-      esp = fundo.dados; fundo.analisador.getByteFrequencyData(esp);
-      fundo.analisador.getByteTimeDomainData(fundo.forma);
-      // a trilha é grave: quase toda a energia fica abaixo de 2,5 kHz (primeiras ~115 faixas)
-      for (var b = 2; b < 115; b++) alvo += esp[b];
-      alvo = alvo / (113 * 255);
-      if (fundo.ligado && alvo - nivel > 0.07 && agora - ultimaOnda > 1600) { ondas.push(agora); ultimaOnda = agora; }
+    // acompanha a trilha: lê, no ponto em que a música está, o volume geral (abre a aura)
+    // e a força de cada faixa de frequência (cada uma puxa um grupo de raios)
+    var tocando = !!som && !som.paused, alvo = 0, q0 = 0, q1 = 0, mix = 0;
+    if (tocando && trilha) {
+      var pos = (som.currentTime * trilha.fps) % trilha.quadros;
+      q0 = Math.floor(pos); q1 = (q0 + 1) % trilha.quadros; mix = pos - q0;
+      alvo = (trilha.nivel[q0] * (1 - mix) + trilha.nivel[q1] * mix) / 255;
+      if (alvo - nivel > 0.10 && agora - ultimaOnda > 1600) { ondas.push(agora); ultimaOnda = agora; }
     }
-    nivel += (alvo - nivel) * 0.14;
-    ativo += ((fundo && fundo.ligado ? 1 : 0) - ativo) * 0.03;
+    nivel += (alvo - nivel) * 0.12;
+    ativo += ((tocando ? 1 : 0) - ativo) * 0.03;
     // ondas que se abrem quando a trilha cresce
     for (var k = ondas.length - 1; k >= 0; k--) {
       var o = ondas[k], idade = (agora - o) / 1000;
@@ -114,9 +120,15 @@
     for (var i = 0; i < N; i++) {
       var a = (i / N) * Math.PI * 2 - Math.PI / 2;
       var lado = Math.abs((i / N) * 2 - 1);           // espelha os dois lados, sem emenda no topo
-      var faixa = esp ? esp[2 + Math.floor(Math.pow(lado, 1.6) * 110)] / 255 : 0;
-      var onda = esp ? (fundo.forma[Math.floor(lado * 900)] - 128) / 128 : 0;
-      var forma = contorno(a, semMovimento ? 0 : t) * (1 - 0.24 * ativo + 0.45 * nivel) + (0.26 * faixa + 0.22 * onda) * ativo;
+      var faixa = 0;
+      if (tocando && trilha) {
+        var fb = lado * (trilha.faixas - 1), f0 = Math.floor(fb), f1 = Math.min(trilha.faixas - 1, f0 + 1), fm = fb - f0;
+        var antes = trilha.dados[q0 * trilha.faixas + f0] * (1 - fm) + trilha.dados[q0 * trilha.faixas + f1] * fm;
+        var depois = trilha.dados[q1 * trilha.faixas + f0] * (1 - fm) + trilha.dados[q1 * trilha.faixas + f1] * fm;
+        faixa = (antes * (1 - mix) + depois * mix) / 255;
+      }
+      suave[i] += (faixa - suave[i]) * 0.25;
+      var forma = contorno(a, semMovimento ? 0 : t) * (1 - 0.24 * ativo + 0.42 * nivel) + (0.34 * suave[i] - 0.06) * ativo;
       var rr = r0 + (R * 0.96 - r0) * Math.max(0.10, Math.min(1, forma));
       var c = Math.cos(a), s = Math.sin(a);
       ctx.moveTo(cx + c * r0, cy + s * r0); ctx.lineTo(cx + c * rr, cy + s * rr);
@@ -133,128 +145,63 @@
     }).observe(cv);
   }
 
-  var audio = null;
-
-  /* ---------- som de fundo: a frequência dos vídeos, em laço contínuo ----------
-     O navegador só deixa o som começar depois de um toque ou clique; por isso ele
-     entra no primeiro gesto da pessoa e o botão "Som" liga e desliga quando quiser. */
+  /* ---------- trilha sonora: o áudio dos vídeos, em laço contínuo ----------
+     É o player comum do navegador (o mesmo que toca qualquer música num site).
+     Ele tenta começar ao abrir a página; se o navegador segurar, entra no primeiro
+     toque, clique ou tecla. Os botões ligam e desligam de verdade (play e pause). */
   var btnSom = document.getElementById("btnSom"), btnOuvir = document.getElementById("btnOuvir");
   var rotuloOuvir = btnOuvir.querySelector(".ouvir__texto");
-  var FUSAO = 4, VOLUME = 0.9;
-  var fundo = { buffer: null, carregando: null, ligado: false, ganho: null, relogio: null, proximo: 0, analisador: null, dados: null, fontes: [] };
-  var somDesligado = false;
-  try { somDesligado = localStorage.getItem("medita-som") === "off"; } catch (e) {}
+  var VOLUME = 0.9, querSom = true, subida = null;
+  try { querSom = localStorage.getItem("medita-som") !== "off"; } catch (e) {}
 
-  function contexto() {
-    if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.onstatechange = marcarBotao; }
-    if (audio.state !== "running") audio.resume().catch(function () {});
-    return audio;
-  }
-  function carregarFundo() {
-    if (fundo.buffer) return Promise.resolve(fundo.buffer);
-    if (!fundo.carregando) {
-      fundo.carregando = fetch("assets/frequencia.m4a")
-        .then(function (r) { if (!r.ok) throw new Error("som"); return r.arrayBuffer(); })
-        .then(function (dados) {
-          return new Promise(function (ok, erro) { contexto().decodeAudioData(dados, ok, erro); });
-        })
-        .then(function (b) { fundo.buffer = b; return b; });
-      fundo.carregando.catch(function () { fundo.carregando = null; });
-    }
-    return fundo.carregando;
-  }
-  // cada volta entra em fusão com o fim da anterior, para o laço não ter emenda
-  function agendarVolta(quando) {
-    if (!fundo.ligado) return;
-    var ac = audio, dur = fundo.buffer.duration;
-    var fonte = ac.createBufferSource(), g = ac.createGain();
-    fonte.buffer = fundo.buffer;
-    g.gain.setValueAtTime(0, quando);
-    g.gain.linearRampToValueAtTime(1, quando + FUSAO);
-    g.gain.setValueAtTime(1, quando + dur - FUSAO);
-    g.gain.linearRampToValueAtTime(0, quando + dur);
-    fonte.connect(g); g.connect(fundo.ganho); g.connect(fundo.analisador);
-    fonte.start(quando); fonte.stop(quando + dur + 0.1);
-    fundo.fontes.push(fonte);
-    fonte.onended = function () { var k = fundo.fontes.indexOf(fonte); if (k >= 0) fundo.fontes.splice(k, 1); };
-    fundo.proximo = quando + dur - FUSAO;
-    fundo.relogio = setTimeout(function () { agendarVolta(fundo.proximo); },
-      Math.max(0, (fundo.proximo - ac.currentTime - 6) * 1000));
-  }
+  som = new Audio();
+  som.loop = true; som.preload = "auto"; som.volume = VOLUME;
+  som.src = som.canPlayType("audio/mp4") ? "assets/frequencia-loop.m4a" : "assets/frequencia-loop.mp3";
+
   function marcarBotao() {
-    // só mostra "ligado" quando o som está saindo de verdade
-    var tocando = fundo.ligado && !!audio && audio.state === "running";
+    var tocando = !som.paused;
     btnSom.setAttribute("aria-pressed", String(tocando));
     btnSom.classList.toggle("ligado", tocando);
     btnSom.querySelector(".som__texto").textContent = tocando ? "Desligar som" : "Ligar som";
     rotuloOuvir.textContent = tocando ? "Pausar o som" : "Ouvir o som";
     btnOuvir.setAttribute("aria-pressed", String(tocando));
+    if (semMovimento) requestAnimationFrame(desenhar);
   }
-  function ligarFundo() {
-    if (fundo.ligado) return;
-    fundo.ligado = true; marcarBotao();
-    var ac;
-    try { ac = contexto(); } catch (e) { fundo.ligado = false; marcarBotao(); return; }
-    carregarFundo().then(function () {
-      if (!fundo.ligado || fundo.ganho) return;
-      fundo.ganho = ac.createGain();
-      fundo.ganho.gain.setValueAtTime(0.0001, ac.currentTime);
-      fundo.ganho.gain.exponentialRampToValueAtTime(VOLUME, ac.currentTime + 3);
-      if (!fundo.analisador) {
-        fundo.analisador = ac.createAnalyser(); fundo.analisador.fftSize = 2048; fundo.analisador.smoothingTimeConstant = 0.82;
-        fundo.dados = new Uint8Array(fundo.analisador.frequencyBinCount);
-        fundo.forma = new Uint8Array(fundo.analisador.fftSize);
-        var mudo = ac.createGain(); mudo.gain.value = 0; fundo.analisador.connect(mudo); mudo.connect(ac.destination);
-      }
-      fundo.ganho.connect(ac.destination);
-      agendarVolta(ac.currentTime + 0.05);
-      if (semMovimento) requestAnimationFrame(desenhar);
-    }).catch(function () { fundo.ligado = false; marcarBotao(); });
+  ["play", "playing", "pause", "ended"].forEach(function (tipo) { som.addEventListener(tipo, marcarBotao); });
+
+  function ligarSom() {
+    if (!som.paused) return;
+    clearInterval(subida);
+    som.volume = 0.05;                       // entra subindo devagar (o iPhone ignora e toca direto)
+    var r = som.play();
+    subida = setInterval(function () {
+      if (som.paused) { clearInterval(subida); return; }
+      som.volume = Math.min(VOLUME, som.volume + 0.035);
+      if (som.volume >= VOLUME) clearInterval(subida);
+    }, 80);
+    if (r && r.catch) r.catch(function () { clearInterval(subida); marcarBotao(); });
   }
-  function desligarFundo() {
-    if (!fundo.ligado) return;
-    fundo.ligado = false; marcarBotao();
-    clearTimeout(fundo.relogio);
-    var g = fundo.ganho; fundo.ganho = null;
-    var parar = fundo.fontes.slice(); fundo.fontes = [];
-    parar.forEach(function (f) { try { f.stop(audio.currentTime + 1.3); } catch (e) {} });
-    if (g && audio) {
-      g.gain.cancelScheduledValues(audio.currentTime);
-      g.gain.setValueAtTime(Math.max(g.gain.value, 0.0001), audio.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 1.2);
-      setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 1500);
-    }
-    // corte seco depois do fade: para tudo, mesmo que alguma fonte não tenha obedecido ao stop
-    setTimeout(function () {
-      if (fundo.ligado || !audio) return;
-      parar.forEach(function (f) { try { f.disconnect(); } catch (e) {} });
-      audio.suspend().catch(function () {});
-    }, 1400);
-  }
-  // no iPhone, a chave de silencioso cala este tipo de som; isto pede para tocar como música
-  function comoMusica() { try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} }
-  function acordar() { comoMusica(); if (audio && audio.state !== "running") audio.resume().catch(function () {}); }
+  function desligarSom() { clearInterval(subida); som.pause(); }
+
   function alternarSom() {
-    // se o navegador ainda segurava o som, o clique só destrava: não desliga
-    if (fundo.ligado && audio && audio.state !== "running") { acordar(); return; }
-    if (fundo.ligado) desligarFundo(); else { comoMusica(); ligarFundo(); }
-    try { localStorage.setItem("medita-som", fundo.ligado ? "on" : "off"); } catch (e) {}
+    querSom = som.paused;
+    if (querSom) ligarSom(); else desligarSom();
+    try { localStorage.setItem("medita-som", querSom ? "on" : "off"); } catch (e) {}
   }
   [btnSom, btnOuvir, document.getElementById("btnTocar")].forEach(function (b) { b.addEventListener("click", alternarSom); });
-  // entra sozinho: tenta ao abrir a página e, se o navegador segurar, no primeiro toque,
-  // clique ou tecla (no celular só o fim do toque libera o som, por isso vários eventos)
+
+  // primeiro gesto em qualquer lugar da página libera o som, se a pessoa não o desligou
   function gesto(ev) {
     if (ev.target && ev.target.closest && ev.target.closest("#btnSom, #btnOuvir, #btnTocar")) return;
-    if (fundo.ligado) { acordar(); return; }
-    if (!somDesligado && !gesto.feito) { gesto.feito = true; comoMusica(); ligarFundo(); }
+    if (querSom && som.paused && !document.hidden) ligarSom();
   }
   ["pointerup", "touchend", "click", "keydown"].forEach(function (tipo) { document.addEventListener(tipo, gesto, { passive: true }); });
-  if (!somDesligado) { gesto.feito = true; ligarFundo(); }
-  // silencia quando a aba sai de vista
+  if (querSom) ligarSom();
+  // pausa quando a aba sai de vista e volta quando ela reaparece
   document.addEventListener("visibilitychange", function () {
-    if (!audio || !fundo.ligado) return;
-    if (document.hidden) audio.suspend(); else audio.resume().catch(function () {});
+    if (document.hidden) desligarSom(); else if (querSom) ligarSom();
   });
+  marcarBotao();
 
   document.getElementById("ano").textContent = new Date().getFullYear();
 })();
