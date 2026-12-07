@@ -41,8 +41,8 @@
         <div class="aura" id="aura">
           <canvas id="auraCanvas" aria-hidden="true"></canvas>
           <img class="aura__figura" src="assets/figura.svg" alt="">
-          <button class="aura__tocar" id="btnTocar" type="button" aria-label="Tocar a tigela: ouvir um som">
-            <span class="sr">Tocar a tigela</span>
+          <button class="aura__tocar" id="btnTocar" type="button" aria-label="Ligar ou pausar o som de fundo">
+            <span class="sr">Ligar ou pausar o som</span>
           </button>
         </div>
         <h1 class="inicio__nome"><img src="assets/nome.svg" alt="Medita Sound" width="420" height="50"></h1>
@@ -50,9 +50,9 @@
         <p class="inicio__sub">Bem-estar em diferentes espaços e contextos.</p>
         <div class="inicio__acoes">
           <a class="botao" href="#experiencias">Conhecer as experiências</a>
-          <button class="botao botao--linha" id="btnOuvir" type="button">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 13a8 8 0 0 0 16 0M2 11h20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 3v3M7.5 4.5l1 2.6M16.5 4.5l-1 2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            Tocar a tigela
+          <button class="botao botao--linha" id="btnOuvir" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="ouvir__texto">Ouvir o som</span>
           </button>
         </div>
       </div>

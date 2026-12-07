@@ -70,7 +70,8 @@
   /* ---------- a aura: raios dourados que vibram como onda sonora ---------- */
   var cv = document.getElementById("auraCanvas");
   var ctx = cv.getContext("2d");
-  var N = 112, pulso = 0, ondas = [], visivel = true, t0 = performance.now();
+  var N = 112, ondas = [], visivel = true, t0 = performance.now();
+  var nivel = 0, ativo = 0, ultimaOnda = 0;
   function ajustar() {
     var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
@@ -87,7 +88,19 @@
     var t = (agora - t0) / 1000, w = cv.width, h = cv.height, cx = w / 2, cy = h / 2;
     var R = Math.min(w, h) / 2, r0 = R * 0.262;
     ctx.clearRect(0, 0, w, h);
-    // ondas que se abrem ao tocar
+    // escuta a trilha: o volume geral abre a aura e cada faixa de frequência puxa um grupo de raios
+    var esp = null, alvo = 0;
+    if (fundo && fundo.analisador) {
+      esp = fundo.dados; fundo.analisador.getByteFrequencyData(esp);
+      fundo.analisador.getByteTimeDomainData(fundo.forma);
+      // a trilha é grave: quase toda a energia fica abaixo de 2,5 kHz (primeiras ~115 faixas)
+      for (var b = 2; b < 115; b++) alvo += esp[b];
+      alvo = alvo / (113 * 255);
+      if (fundo.ligado && alvo - nivel > 0.07 && agora - ultimaOnda > 1600) { ondas.push(agora); ultimaOnda = agora; }
+    }
+    nivel += (alvo - nivel) * 0.14;
+    ativo += ((fundo && fundo.ligado ? 1 : 0) - ativo) * 0.03;
+    // ondas que se abrem quando a trilha cresce
     for (var k = ondas.length - 1; k >= 0; k--) {
       var o = ondas[k], idade = (agora - o) / 1000;
       if (idade > 3.2) { ondas.splice(k, 1); continue; }
@@ -99,13 +112,15 @@
     ctx.beginPath();
     for (var i = 0; i < N; i++) {
       var a = (i / N) * Math.PI * 2 - Math.PI / 2;
-      var jitter = 1 + pulso * 0.16 * Math.sin(i * 1.7 + t * 14);
-      var rr = r0 + (R * 0.96 - r0) * Math.min(1, contorno(a, semMovimento ? 0 : t) * (1 + pulso * 0.12) * jitter);
+      var lado = Math.abs((i / N) * 2 - 1);           // espelha os dois lados, sem emenda no topo
+      var faixa = esp ? esp[2 + Math.floor(Math.pow(lado, 1.6) * 110)] / 255 : 0;
+      var onda = esp ? (fundo.forma[Math.floor(lado * 900)] - 128) / 128 : 0;
+      var forma = contorno(a, semMovimento ? 0 : t) * (1 - 0.22 * ativo + 0.28 * nivel) + (0.16 * faixa + 0.14 * onda) * ativo;
+      var rr = r0 + (R * 0.96 - r0) * Math.min(1, forma);
       var c = Math.cos(a), s = Math.sin(a);
       ctx.moveTo(cx + c * r0, cy + s * r0); ctx.lineTo(cx + c * rr, cy + s * rr);
     }
     ctx.stroke();
-    pulso *= 0.972;
     if (!semMovimento && visivel) requestAnimationFrame(desenhar);
   }
   ajustar(); requestAnimationFrame(desenhar);
@@ -117,36 +132,15 @@
     }).observe(cv);
   }
 
-  /* ---------- tocar a tigela: som gerado na hora, só quando a pessoa pede ---------- */
   var audio = null;
-  function tocar() {
-    pulso = 1; ondas.push(performance.now());
-    if (semMovimento) requestAnimationFrame(desenhar);
-    try {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      if (audio.state === "suspended") audio.resume();
-      var agora = audio.currentTime, saida = audio.createGain();
-      saida.gain.setValueAtTime(0.0001, agora);
-      saida.gain.exponentialRampToValueAtTime(0.22, agora + 0.03);
-      saida.gain.exponentialRampToValueAtTime(0.0001, agora + 7.5);
-      saida.connect(audio.destination);
-      // parciais de uma tigela de metal, com leve batimento
-      [[196, 1], [197.2, 0.6], [531, 0.34], [533.4, 0.2], [1019, 0.12], [1654, 0.05]].forEach(function (par) {
-        var o = audio.createOscillator(), g = audio.createGain();
-        o.type = "sine"; o.frequency.value = par[0]; g.gain.value = par[1];
-        o.connect(g); g.connect(saida); o.start(agora); o.stop(agora + 7.6);
-      });
-    } catch (e) { /* sem áudio: a animação continua */ }
-  }
-  document.getElementById("btnTocar").addEventListener("click", tocar);
-  document.getElementById("btnOuvir").addEventListener("click", tocar);
 
   /* ---------- som de fundo: a frequência dos vídeos, em laço contínuo ----------
      O navegador só deixa o som começar depois de um toque ou clique; por isso ele
      entra no primeiro gesto da pessoa e o botão "Som" liga e desliga quando quiser. */
-  var btnSom = document.getElementById("btnSom");
+  var btnSom = document.getElementById("btnSom"), btnOuvir = document.getElementById("btnOuvir");
+  var rotuloOuvir = btnOuvir.querySelector(".ouvir__texto");
   var FUSAO = 4, VOLUME = 0.32;
-  var fundo = { buffer: null, carregando: null, ligado: false, ganho: null, relogio: null, proximo: 0 };
+  var fundo = { buffer: null, carregando: null, ligado: false, ganho: null, relogio: null, proximo: 0, analisador: null, dados: null, fontes: [] };
   var somDesligado = false;
   try { somDesligado = localStorage.getItem("medita-som") === "off"; } catch (e) {}
 
@@ -178,8 +172,10 @@
     g.gain.linearRampToValueAtTime(1, quando + FUSAO);
     g.gain.setValueAtTime(1, quando + dur - FUSAO);
     g.gain.linearRampToValueAtTime(0, quando + dur);
-    fonte.connect(g); g.connect(fundo.ganho);
+    fonte.connect(g); g.connect(fundo.ganho); g.connect(fundo.analisador);
     fonte.start(quando); fonte.stop(quando + dur + 0.1);
+    fundo.fontes.push(fonte);
+    fonte.onended = function () { var k = fundo.fontes.indexOf(fonte); if (k >= 0) fundo.fontes.splice(k, 1); };
     fundo.proximo = quando + dur - FUSAO;
     fundo.relogio = setTimeout(function () { agendarVolta(fundo.proximo); },
       Math.max(0, (fundo.proximo - ac.currentTime - 6) * 1000));
@@ -188,6 +184,8 @@
     btnSom.setAttribute("aria-pressed", String(fundo.ligado));
     btnSom.classList.toggle("ligado", fundo.ligado);
     btnSom.querySelector(".som__texto").textContent = fundo.ligado ? "Som ligado" : "Ligar som";
+    rotuloOuvir.textContent = fundo.ligado ? "Pausar o som" : "Ouvir o som";
+    btnOuvir.setAttribute("aria-pressed", String(fundo.ligado));
   }
   function ligarFundo() {
     if (fundo.ligado) return;
@@ -199,8 +197,15 @@
       fundo.ganho = ac.createGain();
       fundo.ganho.gain.setValueAtTime(0.0001, ac.currentTime);
       fundo.ganho.gain.exponentialRampToValueAtTime(VOLUME, ac.currentTime + 3);
+      if (!fundo.analisador) {
+        fundo.analisador = ac.createAnalyser(); fundo.analisador.fftSize = 2048; fundo.analisador.smoothingTimeConstant = 0.82;
+        fundo.dados = new Uint8Array(fundo.analisador.frequencyBinCount);
+        fundo.forma = new Uint8Array(fundo.analisador.fftSize);
+        var mudo = ac.createGain(); mudo.gain.value = 0; fundo.analisador.connect(mudo); mudo.connect(ac.destination);
+      }
       fundo.ganho.connect(ac.destination);
       agendarVolta(ac.currentTime + 0.05);
+      if (semMovimento) requestAnimationFrame(desenhar);
     }).catch(function () { fundo.ligado = false; marcarBotao(); });
   }
   function desligarFundo() {
@@ -208,6 +213,8 @@
     fundo.ligado = false; marcarBotao();
     clearTimeout(fundo.relogio);
     var g = fundo.ganho; fundo.ganho = null;
+    var parar = fundo.fontes.slice(); fundo.fontes = [];
+    parar.forEach(function (f) { try { f.stop(audio.currentTime + 1.3); } catch (e) {} });
     if (g && audio) {
       g.gain.cancelScheduledValues(audio.currentTime);
       g.gain.setValueAtTime(Math.max(g.gain.value, 0.0001), audio.currentTime);
@@ -215,15 +222,16 @@
       setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 1500);
     }
   }
-  btnSom.addEventListener("click", function () {
+  function alternarSom() {
     if (fundo.ligado) desligarFundo(); else ligarFundo();
     try { localStorage.setItem("medita-som", fundo.ligado ? "on" : "off"); } catch (e) {}
-  });
+  }
+  [btnSom, btnOuvir, document.getElementById("btnTocar")].forEach(function (b) { b.addEventListener("click", alternarSom); });
   // entra sozinho no primeiro toque, a menos que a pessoa já tenha desligado antes
   function primeiroGesto(ev) {
     document.removeEventListener("pointerdown", primeiroGesto);
     document.removeEventListener("keydown", primeiroGesto);
-    if (somDesligado || (ev.target && ev.target.closest && ev.target.closest("#btnSom"))) return;
+    if (somDesligado || (ev.target && ev.target.closest && ev.target.closest("#btnSom, #btnOuvir, #btnTocar"))) return;
     ligarFundo();
   }
   document.addEventListener("pointerdown", primeiroGesto);
