@@ -354,3 +354,9 @@ p + p{margin-top:14px}
 .exp__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
 .exp__acoes .botao,.exp__acoes .partilha{margin-top:0;align-self:center}
 @media (max-width:620px){.partilha-linha{flex-direction:column;gap:10px}}
+.intencao{flex-direction:column;align-items:center}
+.intencao__link{flex:1}
+.intencao .intencao__partilha{align-self:center;margin-top:12px;font-size:.66rem}
+.intencao__partilha .partilha__icone{width:32px;height:32px}
+.intencao__partilha .partilha__icone svg{width:15px;height:15px}
+.intencao--sob::after{content:"";display:block;height:56px;flex:none}
