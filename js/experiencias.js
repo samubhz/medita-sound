@@ -15,6 +15,7 @@
     alt      -> descrição da foto, para acessibilidade
     foco     -> ponto da foto que deve aparecer (ex.: "50% 60%")
     cor      -> cor do fundo: "roxo", "azul", "vinho" ou "ocre"
+    beneficios -> benefícios que vão na mensagem de compartilhar no WhatsApp
     embreve  -> true mostra o selo "em breve" e esconde o botão
 */
 window.EXPERIENCIAS = [
@@ -28,7 +29,8 @@ window.EXPERIENCIAS = [
     foto: "roda-arvores.webp",
     alt: "Grupo deitado em roda sob as árvores durante um banho de som",
     foco: "50% 55%",
-    cor: "roxo"
+    cor: "roxo",
+    beneficios: ["relaxamento profundo do corpo e da mente", "alívio do estresse e da tensão acumulada", "sono mais tranquilo e sensação de leveza", "um momento de presença, longe da pressa do dia"]
   },
   {
     id: "flutuasom",
@@ -40,7 +42,8 @@ window.EXPERIENCIAS = [
     foto: "flutuasom.webp",
     alt: "Participantes flutuando em colchões na piscina durante o FlutuaSOM",
     foco: "40% 72%",
-    cor: "azul"
+    cor: "azul",
+    beneficios: ["a sensação de leveza de flutuar sobre a água", "as vibrações do som sentidas no corpo inteiro, pela água", "um relaxamento profundo, embalado pela água e pelo som", "uma vivência sensorial rara, difícil de esquecer"]
   },
   {
     id: "equipes",
@@ -52,7 +55,8 @@ window.EXPERIENCIAS = [
     foto: "grupo-salao.webp",
     alt: "Equipe deitada em um salão iluminado por velas durante uma sessão",
     foco: "45% 55%",
-    cor: "ocre"
+    cor: "ocre",
+    beneficios: ["uma pausa real para quem passa o dia cuidando dos outros", "menos tensão e cansaço acumulados na rotina", "mais disposição, foco e bom humor no trabalho", "uma equipe que sente na pele o cuidado que oferece"]
   },
   {
     id: "em-breve",

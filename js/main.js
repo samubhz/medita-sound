@@ -60,7 +60,11 @@
     site: "Conheci a Medita Sound, experiências de Sound Healing em Praia do Forte: um banho de som para desacelerar, respirar e voltar para si. Lembrei de você ✨\n\n" + SITE
   };
   function textoExp(e) {
-    return "Olha que experiência linda: " + e.nome.join(" ") + ", da Medita Sound. " + e.resumo + " Lembrei de você ✨\n\n" + SITE + "#exp-" + e.id;
+    // *texto* sai em negrito no WhatsApp
+    var ben = (e.beneficios || []).map(function (b) { return "• " + b; }).join("\n");
+    return "Olha que experiência linda: *" + e.nome.join(" ") + "*, da Medita Sound ✨\n\n" + e.resumo +
+      (ben ? "\n\n*O que ela traz:*\n" + ben : "") +
+      "\n\nLembrei de você. Dá uma olhada:\n" + SITE + "#exp-" + e.id;
   }
   document.querySelectorAll("[data-partilha]").forEach(function (a) {
     var chave = a.getAttribute("data-partilha");
