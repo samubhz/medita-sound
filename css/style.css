@@ -79,7 +79,7 @@ p + p{margin-top:14px}
 @keyframes girar{to{rotate:360deg}}
 
 /* ---------- início ---------- */
-.inicio{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--roxo);--raio:var(--roxo-raio);--fundo:var(--roxo);padding:96px 20px 70px}
+.inicio{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 44%,#75405C 0%,var(--roxo) 62%);--raio:var(--roxo-raio);--fundo:var(--roxo);padding:96px 20px 70px}
 .inicio__centro{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
 .aura{position:relative;width:min(58vh,78vw,460px);aspect-ratio:1;margin-bottom:-4%}
 .aura canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -212,3 +212,10 @@ p + p{margin-top:14px}
 @keyframes somOnda{0%,100%{height:5px}50%{height:17px}}
 @media (max-width:520px){.som{min-height:44px;padding:0 14px 0 12px;font-size:10.5px;letter-spacing:.1em}}
 @media (prefers-reduced-motion:reduce){.som.ligado .som__ondas i{animation:none;height:12px}}
+
+/* ============ início: textura esfumaçada e bordas escurecidas ============ */
+.inicio__textura{position:absolute;inset:0;z-index:1;pointer-events:none;background:url("../assets/img/textura-fumaca.webp") center/cover no-repeat;mix-blend-mode:overlay;opacity:.95}
+.inicio::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(to bottom,rgba(20,6,14,.55) 0%,transparent 22%,transparent 74%,rgba(20,6,14,.6) 100%),
+    radial-gradient(ellipse 78% 72% at 50% 45%,transparent 34%,rgba(34,12,25,.42) 66%,rgba(16,4,11,.9) 100%)}
