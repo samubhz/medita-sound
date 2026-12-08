@@ -213,8 +213,7 @@ p + p{margin-top:14px}
 @media (max-width:520px){.som{min-height:44px;padding:0 14px 0 12px;font-size:10.5px;letter-spacing:.1em}}
 @media (prefers-reduced-motion:reduce){.som.ligado .som__ondas i{animation:none;height:12px}}
 
-/* ============ início: textura esfumaçada e bordas escurecidas ============ */
-.inicio__textura{position:absolute;inset:0;z-index:1;pointer-events:none;background:url("../assets/img/textura-fumaca.webp") center/cover no-repeat;mix-blend-mode:overlay;opacity:.95}
+/* ============ início: bordas escurecidas em degradê ============ */
 .inicio::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
     linear-gradient(to bottom,rgba(20,6,14,.55) 0%,transparent 22%,transparent 74%,rgba(20,6,14,.6) 100%),
