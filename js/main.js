@@ -27,6 +27,27 @@
     lista.appendChild(art);
   });
 
+  /* ---------- intenções (vêm de js/intencoes.js) ---------- */
+  var listaInt = document.getElementById("listaIntencoes");
+  (window.INTENCOES || []).forEach(function (it, i) {
+    var li = document.createElement("li");
+    li.className = "intencao revela" + (it.sobMedida ? " intencao--sob" : "");
+    var msg = encodeURIComponent(it.sobMedida
+      ? "Olá, Juliana! Vim pelo site da Medita Sound e quero desenhar uma experiência com uma intenção própria."
+      : "Olá, Juliana! Vim pelo site da Medita Sound e quero uma experiência com a intenção de " + it.nome + ".");
+    li.innerHTML =
+      '<a class="intencao__link" target="_blank" rel="noopener" href="' + WHATS + msg + '">' +
+        '<span class="intencao__marca" aria-hidden="true"></span>' +
+        '<span class="intencao__n">' + (it.sobMedida ? "✦" : String(i + 1).padStart(2, "0")) + "</span>" +
+        '<h3 class="intencao__nome">' + it.nome + "</h3>" +
+        '<p class="intencao__convite">' + it.convite + "</p>" +
+        '<p class="intencao__como">' + it.como + "</p>" +
+        '<p class="intencao__ideal"><span>Ideal para</span>' + it.ideal + "</p>" +
+        '<span class="intencao__acao">' + (it.sobMedida ? "Desenhar a minha experiência" : "Quero essa intenção") + "</span>" +
+      "</a>";
+    listaInt.appendChild(li);
+  });
+
   /* ---------- topo e menu ---------- */
   var topo = document.getElementById("topo");
   var btnMenu = document.getElementById("btnMenu");
