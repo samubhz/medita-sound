@@ -233,11 +233,12 @@ p + p{margin-top:14px}
   .sobre .miolo{position:static;width:100%}
   .sobre__grade > div{position:relative;z-index:2}
   .sobre .foto-degrade{position:absolute;inset:0 0 0 auto;width:50%;height:100%;max-height:none;aspect-ratio:auto}
-  .sobre .foto-degrade img{object-position:50% 40%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 44%);mask-image:linear-gradient(to right,transparent 0,#000 44%)}
+  .sobre .foto-degrade img{object-position:50% 100%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 44%);mask-image:linear-gradient(to right,transparent 0,#000 44%)}
 }
 @media (max-width:820px){
   .sobre{padding-bottom:0}
   .sobre .foto-degrade{width:auto;margin:8px calc(-1 * clamp(20px,5vw,56px)) 0;aspect-ratio:4/3}
+  .sobre .foto-degrade img{object-position:50% 100%}
   .sobre .foto-degrade img{-webkit-mask-image:linear-gradient(transparent 0,#000 34%);mask-image:linear-gradient(transparent 0,#000 34%)}
 }
 
