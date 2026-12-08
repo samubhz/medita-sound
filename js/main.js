@@ -8,7 +8,7 @@
   var lista = document.getElementById("listaExperiencias");
   (window.EXPERIENCIAS || []).forEach(function (e, i) {
     var art = document.createElement("article");
-    art.className = "exp faixa--" + (e.cor === "azul" ? "azul" : "roxo");
+    art.className = "exp faixa--" + (["roxo", "azul", "vinho", "ocre"].indexOf(e.cor) >= 0 ? e.cor : "roxo");
     art.id = "exp-" + e.id;
     var msg = encodeURIComponent("Olá, Juliana! Vim pelo site da Medita Sound e quero saber mais sobre: " + e.nome.join(" ") + ".");
     var topicos = (e.topicos || []).map(function (t) { return "<li>" + t + "</li>"; }).join("");

@@ -2,7 +2,7 @@
 :root{
   --roxo:#61354C; --roxo-fundo:#4F2A3E; --roxo-raio:#55293F;
   --azul:#2F425A; --azul-raio:#27384E;
-  --vinho:#95172F; --ocre:#8C6C05;
+  --vinho:#95172F; --vinho-raio:#82122A; --ocre:#8C6C05; --ocre-raio:#7C5F04;
   --ouro:#D2B362; --ouro-claro:#E6CD8C;
   --creme:#F8F2E7; --tinta:#2A1420;
   --serifa:"Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -61,6 +61,12 @@ p + p{margin-top:14px}
 .faixa{position:relative;overflow:hidden;padding:clamp(84px,12vw,150px) clamp(20px,5vw,56px)}
 .faixa--roxo{background:var(--roxo);--raio:var(--roxo-raio);--fundo:var(--roxo)}
 .faixa--azul{background:var(--azul);--raio:var(--azul-raio);--fundo:var(--azul)}
+.faixa--vinho{background:var(--vinho);--raio:var(--vinho-raio);--fundo:var(--vinho)}
+/* no ocre o dourado some: os detalhes (rótulo, fio, botões, bordas) passam para o creme */
+.faixa--ocre{background:var(--ocre);--raio:var(--ocre-raio);--fundo:var(--ocre);--ouro:#F6E7B8;--ouro-claro:#FBF4DF}
+/* todas as faixas escurecem do centro para as bordas, como no início */
+.faixa::after,.exp::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 82% 78% at 50% 50%,transparent 36%,rgba(22,8,15,.36) 68%,rgba(10,3,7,.84) 100%)}
 .miolo{position:relative;z-index:2;max-width:var(--largura);margin-inline:auto}
 
 /* ---------- arcos: os raios em volta, como na proposta ---------- */
@@ -157,7 +163,7 @@ p + p{margin-top:14px}
 .contato__fone{font-family:var(--serifa);font-size:1.3rem;margin-top:26px;max-width:none}
 
 /* ---------- rodapé ---------- */
-.rodape{background:var(--roxo-fundo);padding:46px 20px 34px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border-top:1px solid rgba(210,179,98,.2)}
+.rodape{background:radial-gradient(ellipse 85% 120% at 50% 40%,#3A1D2D 0%,var(--tinta) 60%,#12070D 100%);padding:46px 20px 34px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border-top:1px solid rgba(210,179,98,.2)}
 .rodape img{width:170px;height:auto}
 .rodape p{font-family:var(--serifa);font-style:italic;color:var(--ouro-claro);max-width:none}
 .rodape__fim{font-family:var(--sem)!important;font-style:normal!important;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,242,231,.6)!important;margin-top:8px}

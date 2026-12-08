@@ -14,7 +14,7 @@
     foto     -> arquivo dentro de assets/img/
     alt      -> descrição da foto, para acessibilidade
     foco     -> ponto da foto que deve aparecer (ex.: "50% 60%")
-    cor      -> "roxo" ou "azul" (fundo da faixa)
+    cor      -> cor do fundo: "roxo", "azul", "vinho" ou "ocre"
     embreve  -> true mostra o selo "em breve" e esconde o botão
 */
 window.EXPERIENCIAS = [
@@ -52,7 +52,7 @@ window.EXPERIENCIAS = [
     foto: "grupo-salao.webp",
     alt: "Equipe deitada em um salão iluminado por velas durante uma sessão",
     foco: "45% 55%",
-    cor: "roxo"
+    cor: "ocre"
   },
   {
     id: "em-breve",
@@ -64,7 +64,7 @@ window.EXPERIENCIAS = [
     foto: "dupla-noite.webp",
     alt: "Condutores da Medita Sound à noite, entre velas e instrumentos",
     foco: "40% 50%",
-    cor: "azul",
+    cor: "vinho",
     embreve: true
   }
 ];
