@@ -21,7 +21,10 @@
         '<p class="revela">' + e.texto + "</p>" +
         (topicos ? '<ul class="exp__topicos revela">' + topicos + "</ul>" : "") +
         (e.embreve ? '<span class="selo revela">Em breve</span>'
-                   : '<a class="botao botao--linha revela" target="_blank" rel="noopener" href="' + WHATS + msg + '">Quero essa experiência</a>') +
+                   : '<div class="exp__acoes revela"><a class="botao botao--linha" target="_blank" rel="noopener" href="' + WHATS + msg + '">Quero essa experiência</a>' +
+                     '<a class="partilha" data-partilha="exp" data-exp="' + i + '" href="https://wa.me/" target="_blank" rel="noopener">' +
+                     '<span class="partilha__icone" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-whats"/></svg></span>' +
+                     '<span class="partilha__texto">Compartilhar</span></a></div>') +
       "</div>" +
       '<div class="exp__foto"><img loading="lazy" src="assets/img/' + e.foto + '" alt="' + e.alt + '" style="object-position:' + (e.foco || "50% 50%") + '"></div>';
     lista.appendChild(art);
@@ -46,6 +49,24 @@
         '<span class="intencao__acao">' + (it.sobMedida ? "Desenhar a minha experiência" : "Quero essa intenção") + "</span>" +
       "</a>";
     listaInt.appendChild(li);
+  });
+
+  /* ---------- compartilhar no WhatsApp (sem número: a pessoa escolhe o contato) ---------- */
+  var SITE = location.protocol.indexOf("http") === 0 ? location.origin + location.pathname : "https://samubhz.github.io/medita-sound/";
+  var TEXTOS = {
+    som: "Você já viveu um banho de som? Na Medita Sound, tigelas, gongos e sinos conduzem o corpo a um relaxamento profundo e a mente ao silêncio. Lembrei de você ✨\n\n" + SITE + "#sound-healing",
+    intencoes: "Sabia que dá para viver uma experiência de som com intenção? Prosperidade, vitalidade, clareza, gratidão… A Medita Sound cria cada vivência a partir de um propósito. Pensei em você ✨\n\n" + SITE + "#intencoes",
+    sobre: "Quero te apresentar a Medita Sound: Juliana e Ricardo conduzem experiências de Sound Healing em Praia do Forte, em hotéis, empresas e eventos. É daquelas coisas que a gente sente no corpo ✨\n\n" + SITE + "#sobre",
+    site: "Conheci a Medita Sound, experiências de Sound Healing em Praia do Forte: um banho de som para desacelerar, respirar e voltar para si. Lembrei de você ✨\n\n" + SITE
+  };
+  function textoExp(e) {
+    return "Olha que experiência linda: " + e.nome.join(" ") + ", da Medita Sound. " + e.resumo + " Lembrei de você ✨\n\n" + SITE + "#exp-" + e.id;
+  }
+  document.querySelectorAll("[data-partilha]").forEach(function (a) {
+    var chave = a.getAttribute("data-partilha");
+    var texto = chave === "exp" ? textoExp(window.EXPERIENCIAS[+a.getAttribute("data-exp")]) : TEXTOS[chave];
+    a.href = "https://wa.me/?text=" + encodeURIComponent(texto);
+    a.setAttribute("aria-label", a.textContent.trim() + " no WhatsApp");
   });
 
   /* ---------- topo e menu ---------- */

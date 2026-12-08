@@ -336,3 +336,21 @@ p + p{margin-top:14px}
 /* raios de fundo desenhados ao vivo (js): ondulam como a aura da logo */
 .arcos canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 .arcos.arcos--vivo{background:none;animation:none}
+
+/* ============ COMPARTILHAR (discreto, na cor da seção) ============ */
+.partilha{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;margin-top:30px;min-height:44px;color:var(--ouro-claro);text-decoration:none;font:500 .74rem/1.2 var(--sem);letter-spacing:.2em;text-transform:uppercase;transition:color .25s var(--suave)}
+.partilha__icone{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(210,179,98,.5);transition:background .3s var(--suave),border-color .3s var(--suave),transform .4s var(--suave)}
+.faixa--ocre .partilha__icone{border-color:rgba(251,244,223,.5)}
+.partilha__icone svg{width:17px;height:17px;fill:currentColor}
+.partilha__texto{position:relative;padding-bottom:3px}
+.partilha__texto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.35;transform-origin:left;transition:opacity .3s var(--suave),transform .3s var(--suave)}
+.partilha:hover{color:var(--creme)}
+.partilha:hover .partilha__icone{background:rgba(210,179,98,.16);border-color:var(--ouro);transform:rotate(-8deg) scale(1.06)}
+.partilha:hover .partilha__texto::after{opacity:.9}
+.partilha-linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 22px;margin:46px auto 0;max-width:none;text-align:center}
+.partilha-linha > span{font-family:var(--serifa);font-style:italic;font-size:clamp(1.05rem,1.6vw,1.2rem);color:rgba(248,242,231,.82)}
+.partilha-linha .partilha{margin-top:0;align-self:center}
+.partilha-linha--fim{margin-top:34px;padding-top:26px;border-top:1px solid rgba(210,179,98,.25)}
+.exp__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
+.exp__acoes .botao,.exp__acoes .partilha{margin-top:0;align-self:center}
+@media (max-width:620px){.partilha-linha{flex-direction:column;gap:10px}}
