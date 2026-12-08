@@ -166,6 +166,63 @@
     }).observe(cv);
   }
 
+  /* ---------- a aura da meditante (seção Sound Healing): os mesmos raios da logo,
+     girando devagar em volta da cabeça e respirando com a trilha ---------- */
+  (function () {
+    var cv2 = document.getElementById("auraMeditante");
+    if (!cv2) return;
+    var c2 = cv2.getContext("2d"), N2 = 120, vis2 = false, niv2 = 0, ativ2 = 0, sv2 = new Float32Array(N2);
+    function ajustar2() {
+      var r = cv2.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      cv2.width = Math.round(r.width * d); cv2.height = Math.round(r.height * d);
+    }
+    function desenhar2(agora) {
+      var t = (agora - t0) / 1000, w = cv2.width, h = cv2.height, cx = w / 2, cy = h / 2;
+      var R = Math.min(w, h) / 2, r0 = R * 0.27, giro = semMovimento ? 0 : t * 0.16;
+      c2.clearRect(0, 0, w, h);
+      var tocando = !!som && !som.paused, alvo = 0, q0 = 0, q1 = 0, mix = 0;
+      if (tocando && trilha) {
+        var pos = (som.currentTime * trilha.fps) % trilha.quadros;
+        q0 = Math.floor(pos); q1 = (q0 + 1) % trilha.quadros; mix = pos - q0;
+        alvo = (trilha.nivel[q0] * (1 - mix) + trilha.nivel[q1] * mix) / 255;
+      }
+      niv2 += (alvo - niv2) * 0.12;
+      ativ2 += ((tocando ? 1 : 0) - ativ2) * 0.03;
+      // disco escuro atrás da cabeça, como no vídeo
+      var g = c2.createRadialGradient(cx, cy, r0 * 0.2, cx, cy, r0 * 1.02);
+      g.addColorStop(0, "rgba(16,24,38,.78)"); g.addColorStop(0.85, "rgba(16,24,38,.62)"); g.addColorStop(1, "rgba(16,24,38,0)");
+      c2.fillStyle = g; c2.beginPath(); c2.arc(cx, cy, r0 * 1.02, 0, Math.PI * 2); c2.fill();
+      c2.lineCap = "round"; c2.strokeStyle = "#D2B362"; c2.lineWidth = Math.max(1.1, R * 0.011);
+      c2.beginPath();
+      for (var i = 0; i < N2; i++) {
+        var a = (i / N2) * Math.PI * 2 - Math.PI / 2 + giro;
+        var lado = Math.abs((i / N2) * 2 - 1), faixa = 0;
+        if (tocando && trilha) {
+          var fb = lado * (trilha.faixas - 1), f0 = Math.floor(fb), f1 = Math.min(trilha.faixas - 1, f0 + 1), fm = fb - f0;
+          var antes = trilha.dados[q0 * trilha.faixas + f0] * (1 - fm) + trilha.dados[q0 * trilha.faixas + f1] * fm;
+          var depois = trilha.dados[q1 * trilha.faixas + f0] * (1 - fm) + trilha.dados[q1 * trilha.faixas + f1] * fm;
+          faixa = (antes * (1 - mix) + depois * mix) / 255;
+        }
+        sv2[i] += (faixa - sv2[i]) * 0.25;
+        // a forma ondulada acompanha o giro, como se a aura inteira rodasse
+        var forma = contorno(a - giro * 0.35, semMovimento ? 0 : t * 0.8) * (1 - 0.2 * ativ2 + 0.36 * niv2) + (0.28 * sv2[i] - 0.05) * ativ2;
+        var rr = r0 * 1.08 + (R * 0.97 - r0 * 1.08) * Math.max(0.12, Math.min(1, forma));
+        var c = Math.cos(a), s2 = Math.sin(a);
+        c2.moveTo(cx + c * r0 * 1.08, cy + s2 * r0 * 1.08); c2.lineTo(cx + c * rr, cy + s2 * rr);
+      }
+      c2.stroke();
+      if (!semMovimento && vis2) requestAnimationFrame(desenhar2);
+    }
+    ajustar2();
+    window.addEventListener("resize", function () { ajustar2(); requestAnimationFrame(desenhar2); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (ents) {
+        var antes = vis2; vis2 = ents[0].isIntersecting;
+        if (vis2 && !antes) requestAnimationFrame(desenhar2);
+      }, { rootMargin: "120px 0px" }).observe(cv2);
+    } else { vis2 = true; requestAnimationFrame(desenhar2); }
+  })();
+
   /* ---------- trilha sonora: o áudio dos vídeos, em laço contínuo ----------
      É o player comum do navegador (o mesmo que toca qualquer música num site).
      Ele tenta começar ao abrir a página; se o navegador segurar, entra no primeiro

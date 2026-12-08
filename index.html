@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -77,8 +77,12 @@
             <li><strong>Energia</strong><span>a presença que se irradia</span></li>
           </ul>
         </div>
-        <figure class="portal revela">
-          <video src="assets/aura-floresta.mp4" poster="assets/img/aura-floresta-poster.jpg" muted loop playsinline preload="none" aria-label="Animação da marca: uma mulher medita na floresta com a aura dourada da Medita Sound"></video>
+        <figure class="meditante revela">
+          <div class="meditante__palco">
+            <canvas id="auraMeditante" aria-hidden="true"></canvas>
+            <img class="meditante__pessoa" src="assets/img/meditante.webp" alt="Mulher meditando de pernas cruzadas, com a aura dourada da Medita Sound girando em volta" width="610" height="706" loading="lazy">
+          </div>
+          <img class="meditante__nome" src="assets/nome.svg" alt="Medita Sound" width="300" height="36">
         </figure>
       </div>
     </section>
@@ -232,9 +236,9 @@
     <span class="som__texto">Ligar som</span>
   </button>
 
-  <script src="js/experiencias.js?v=15"></script>
-  <script src="js/intencoes.js?v=15"></script>
-  <script src="js/trilha.js?v=15"></script>
-  <script src="js/main.js?v=15"></script>
+  <script src="js/experiencias.js?v=16"></script>
+  <script src="js/intencoes.js?v=16"></script>
+  <script src="js/trilha.js?v=16"></script>
+  <script src="js/main.js?v=16"></script>
 </body>
 </html>
