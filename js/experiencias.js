@@ -16,11 +16,13 @@
     foco     -> ponto da foto que deve aparecer (ex.: "50% 60%")
     cor      -> cor do fundo: "roxo", "azul", "vinho" ou "ocre"
     beneficios -> benefícios que vão na mensagem de compartilhar no WhatsApp
+    pagina   -> endereço da página própria da experiência (experiencias/<pagina>/)
     embreve  -> true mostra o selo "em breve" e esconde o botão
 */
 window.EXPERIENCIAS = [
   {
     id: "sound-healing",
+    pagina: "banho-de-som",
     rotulo: "Sound Healing",
     nome: ["Banho de som", "em grupo"],
     resumo: "Uma experiência sonora imersiva, conduzida por sons e vibrações de instrumentos terapêuticos.",
@@ -34,6 +36,7 @@ window.EXPERIENCIAS = [
   },
   {
     id: "flutuasom",
+    pagina: "flutuasom",
     rotulo: "Sound Healing na água",
     nome: ["FlutuaSOM"],
     resumo: "Flutuação, água e som em uma única experiência.",
@@ -47,6 +50,7 @@ window.EXPERIENCIAS = [
   },
   {
     id: "equipes",
+    pagina: "sound-healing-para-equipes",
     rotulo: "Sound Healing",
     nome: ["Para quem cuida"],
     resumo: "Uma pausa restauradora para equipes que passam o dia cuidando dos outros.",

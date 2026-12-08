@@ -15,10 +15,11 @@
     art.innerHTML =
       '<div class="exp__texto"><div class="arcos" aria-hidden="true"></div>' +
         '<p class="rotulo revela"><span class="exp__n">' + String(i + 1).padStart(2, "0") + "</span>" + e.rotulo + "</p>" +
-        '<h3 class="titulo revela">' + e.nome.join("<br>") + "</h3>" +
+        '<h3 class="titulo revela">' + (e.pagina ? '<a class="exp__link" href="experiencias/' + e.pagina + '/">' + e.nome.join("<br>") + "</a>" : e.nome.join("<br>")) + "</h3>" +
         '<span class="fio revela"></span>' +
         '<p class="destaque revela">' + e.resumo + "</p>" +
         '<p class="revela">' + e.texto + "</p>" +
+        (e.pagina ? '<a class="exp__mais revela" href="experiencias/' + e.pagina + '/">Conheça a experiência</a>' : "") +
         (topicos ? '<ul class="exp__topicos revela">' + topicos + "</ul>" : "") +
         (e.embreve ? '<span class="selo revela">Em breve</span>'
                    : '<div class="exp__acoes revela"><a class="botao botao--linha" target="_blank" rel="noopener" href="' + WHATS + msg + '">Quero essa experiência</a>' +
@@ -71,7 +72,7 @@
     var ben = (e.beneficios || []).map(function (b) { return "• " + b; }).join("\n");
     return "Olha que experiência linda: *" + e.nome.join(" ") + "*, da Medita Sound ✨\n\n" + e.resumo +
       (ben ? "\n\n*O que ela traz:*\n" + ben : "") +
-      "\n\nLembrei de você. Dá uma olhada:\n" + SITE + "#exp-" + e.id;
+      "\n\nLembrei de você. Dá uma olhada:\n" + SITE + (e.pagina ? "experiencias/" + e.pagina + "/" : "#exp-" + e.id);
   }
   function textoInt(it) {
     var ben = (it.beneficios || []).map(function (b) { return "• " + b; }).join("\n");
