@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -24,8 +24,8 @@
       <span></span><span></span>
     </button>
     <nav class="topo__nav" id="nav" aria-label="Principal">
-      <a href="#intencoes">Intenções</a>
       <a href="#sound-healing">Sound Healing</a>
+      <a href="#intencoes">Intenções</a>
       <a href="#experiencias">Experiências</a>
       <a href="#para-quem">Para quem</a>
       <a href="#sobre">Sobre</a>
@@ -57,22 +57,7 @@
           </button>
         </div>
       </div>
-      <a class="inicio__rolar" href="#intencoes" aria-label="Rolar para o conteúdo"><span></span></a>
-    </section>
-
-    <!-- ============ EXPERIÊNCIAS COM INTENÇÃO ============ -->
-    <section class="faixa faixa--vinho intencoes" id="intencoes" aria-labelledby="tInt">
-      <div class="arcos arcos--centro" aria-hidden="true"></div>
-      <div class="miolo">
-        <div class="intencoes__abre revela">
-          <p class="rotulo">Experiências com intenção</p>
-          <h2 class="titulo" id="tInt">Cada som,<br>uma intenção</h2>
-          <span class="fio"></span>
-          <p class="destaque">Toda vivência pode ser desenhada a partir de um propósito.</p>
-          <p>A intenção guia a escolha dos instrumentos, o ritmo, as palavras e o silêncio. Escolha um caminho ou traga o seu: a experiência é criada sob medida para o seu espaço, o seu grupo e o seu momento.</p>
-        </div>
-        <ul class="intencoes__lista" id="listaIntencoes"></ul>
-      </div>
+      <a class="inicio__rolar" href="#sound-healing" aria-label="Rolar para o conteúdo"><span></span></a>
     </section>
 
     <!-- ============ SOUND HEALING ============ -->
@@ -98,15 +83,33 @@
       </div>
     </section>
 
+    <!-- ============ EXPERIÊNCIAS COM INTENÇÃO ============ -->
+    <section class="faixa faixa--roxo intencoes" id="intencoes" aria-labelledby="tInt">
+      <div class="arcos arcos--centro" aria-hidden="true"></div>
+      <div class="miolo">
+        <div class="intencoes__abre revela">
+          <p class="rotulo">Experiências com intenção</p>
+          <h2 class="titulo" id="tInt">Cada som,<br>uma intenção</h2>
+          <span class="fio"></span>
+          <p class="destaque">Toda vivência pode ser desenhada a partir de um propósito.</p>
+          <p>A intenção guia a escolha dos instrumentos, o ritmo, as palavras e o silêncio. Escolha um caminho ou traga o seu: a experiência é criada sob medida para o seu espaço, o seu grupo e o seu momento.</p>
+        </div>
+        <ul class="intencoes__lista" id="listaIntencoes"></ul>
+      </div>
+    </section>
+
     <!-- ============ EXPERIÊNCIAS ============ -->
     <section class="experiencias" id="experiencias" aria-labelledby="tExp">
       <div class="faixa faixa--vinho experiencias__abre">
-        <div class="miolo revela">
-          <p class="rotulo">Experiências</p>
-          <h2 class="titulo" id="tExp">Cada espaço,<br>um jeito de ouvir</h2>
-          <span class="fio"></span>
-          <p class="destaque estreito">Vivências sonoras que se adaptam ao lugar e ao momento: no jardim, no salão, na água.</p>
+        <div class="miolo experiencias__grade revela">
+          <div class="experiencias__titulo">
+            <p class="rotulo">Experiências</p>
+            <h2 class="titulo" id="tExp">Cada espaço,<br>um jeito de ouvir</h2>
+          </div>
+          <span class="experiencias__barra" aria-hidden="true"></span>
+          <p class="destaque experiencias__texto">Vivências sonoras que se adaptam ao lugar e ao momento: no jardim, no salão, na água.</p>
         </div>
+        <span class="experiencias__elo" aria-hidden="true"></span>
       </div>
       <div id="listaExperiencias"></div>
     </section>
@@ -229,9 +232,9 @@
     <span class="som__texto">Ligar som</span>
   </button>
 
-  <script src="js/experiencias.js?v=14"></script>
-  <script src="js/intencoes.js?v=14"></script>
-  <script src="js/trilha.js?v=14"></script>
-  <script src="js/main.js?v=14"></script>
+  <script src="js/experiencias.js?v=15"></script>
+  <script src="js/intencoes.js?v=15"></script>
+  <script src="js/trilha.js?v=15"></script>
+  <script src="js/main.js?v=15"></script>
 </body>
 </html>

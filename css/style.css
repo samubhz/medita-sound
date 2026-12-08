@@ -109,7 +109,7 @@ p + p{margin-top:14px}
 .portal video{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 
 /* ---------- experiências ---------- */
-.experiencias__abre{padding-bottom:clamp(40px,6vw,70px)}
+
 .exp{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:min(92vh,760px);overflow:hidden}
 .exp__texto{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:clamp(64px,9vw,110px) clamp(22px,6vw,90px)}
 .exp__texto .arcos{--t:980px;left:-300px;top:-260px}
@@ -275,7 +275,7 @@ p + p{margin-top:14px}
 .intencao__link:focus-visible{outline:2px solid var(--ouro-claro);outline-offset:4px}
 /* marca: um pequeno círculo de raios, como a aura da logo */
 .intencao__marca{width:58px;height:58px;border-radius:50%;margin-top:4px;
-  background:radial-gradient(circle,var(--vinho) 0 30%,transparent 31%),repeating-conic-gradient(from 0deg,var(--ouro) 0deg 2.2deg,transparent 2.2deg 9deg);
+  background:radial-gradient(circle,var(--fundo) 0 30%,transparent 31%),repeating-conic-gradient(from 0deg,var(--ouro) 0deg 2.2deg,transparent 2.2deg 9deg);
   -webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);mask-image:radial-gradient(circle,#000 58%,transparent 72%);
   opacity:.85;transition:transform 1.2s var(--suave),opacity .35s}
 .intencao__link:hover .intencao__marca{transform:rotate(40deg) scale(1.08);opacity:1}
@@ -298,3 +298,23 @@ p + p{margin-top:14px}
   .intencao{scroll-snap-align:center}
 }
 @media (prefers-reduced-motion:reduce){.intencao__link,.intencao__marca{transition:none}}
+
+/* ============ faixa de abertura das experiências: fina, em duas colunas ============ */
+.experiencias__abre{padding-block:clamp(52px,6vw,78px);border-top:1px solid rgba(210,179,98,.22)}
+.experiencias__grade{display:grid;grid-template-columns:auto 1px minmax(0,36ch);justify-content:center;align-items:center;gap:clamp(28px,5vw,64px)}
+.experiencias__titulo .rotulo{margin-bottom:12px}
+.experiencias__titulo .titulo{font-size:clamp(2.1rem,3.8vw,3.2rem)}
+.experiencias__barra{align-self:stretch;width:1px;min-height:96px;background:linear-gradient(transparent,var(--ouro) 22%,var(--ouro) 78%,transparent)}
+.experiencias__texto{margin:0;max-width:34ch}
+/* acabamento: um fio dourado na base que se apaga nas pontas, com a marca de raios no centro,
+   costurando a faixa com as experiências logo abaixo */
+.experiencias__abre .miolo{z-index:3}
+.experiencias__elo{position:absolute;z-index:3;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(210,179,98,.75) 30%,rgba(210,179,98,.75) 70%,transparent)}
+.experiencias__elo::after{content:"";position:absolute;left:50%;top:0;width:40px;height:40px;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle,var(--vinho) 0 32%,transparent 33%),repeating-conic-gradient(from 0deg,var(--ouro) 0deg 3deg,transparent 3deg 12deg);
+  -webkit-mask-image:radial-gradient(circle,#000 56%,transparent 72%);mask-image:radial-gradient(circle,#000 56%,transparent 72%)}
+.experiencias__abre{overflow:visible}
+@media (max-width:820px){
+  .experiencias__grade{grid-template-columns:1fr;justify-content:stretch;gap:20px}
+  .experiencias__barra{min-height:0;height:1px;width:64px;align-self:auto;background:var(--ouro)}
+}
