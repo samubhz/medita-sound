@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samubhz.github.io/medita-sound/sitemap.xml
