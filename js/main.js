@@ -166,6 +166,73 @@
     }).observe(cv);
   }
 
+  /* ---------- raios de fundo (os "arcos" atrás dos títulos): 112 raios que ondulam
+     como a aura da logo, giram devagar e respiram com a trilha. Cada arco tem a sua
+     própria fase, para não ficarem todos iguais. Só os que estão na tela são desenhados. ---------- */
+  (function () {
+    var els = Array.prototype.slice.call(document.querySelectorAll(".arcos"));
+    if (!els.length || semMovimento) return;
+    var NR = 112, PASSO = Math.PI * 2 / NR, LARG = PASSO * (1.25 / (360 / 112));
+    var itens = els.map(function (el, k) {
+      var c = document.createElement("canvas"); c.setAttribute("aria-hidden", "true");
+      el.appendChild(c); el.classList.add("arcos--vivo");
+      return { el: el, cv: c, ctx: c.getContext("2d"), fase: k * 1.37, sentido: k % 2 ? -1 : 1, vis: false, cor: "", fundo: "" };
+    });
+    function medir(it) {
+      var r = it.el.getBoundingClientRect(), lado = Math.min(1100, Math.round(r.width));
+      it.cv.width = it.cv.height = Math.max(64, lado);
+      var cs = getComputedStyle(it.el);
+      it.cor = cs.getPropertyValue("--raio").trim() || "rgba(0,0,0,.12)";
+      it.fundo = cs.getPropertyValue("--fundo").trim() || "transparent";
+    }
+    itens.forEach(medir);
+    window.addEventListener("resize", function () { itens.forEach(medir); });
+    var rodando = false, nivelF = 0;
+    function quadro(agora) {
+      var t = (agora - t0) / 1000, algum = false;
+      var alvo = 0;
+      if (som && !som.paused && trilha) {
+        var q = Math.floor((som.currentTime * trilha.fps) % trilha.quadros);
+        alvo = trilha.nivel[q] / 255;
+      }
+      nivelF += (alvo - nivelF) * 0.08;
+      itens.forEach(function (it) {
+        if (!it.vis) return; algum = true;
+        var c = it.ctx, w = it.cv.width, R = w / 2, r0 = R * 0.304, giro = it.sentido * t * 0.026 + it.fase;
+        c.clearRect(0, 0, w, w);
+        c.fillStyle = it.cor; c.beginPath();
+        for (var i = 0; i < NR; i++) {
+          var a = i * PASSO + giro;
+          // mesma família de ondas da logo: o contorno cresce de um lado, recua do outro
+          var f = contorno(i * PASSO + it.fase, t * 0.55 + it.fase) * (1 + 0.22 * nivelF);
+          var rr = R * (0.50 + 0.52 * Math.max(0.1, Math.min(1, f)));
+          var a1 = a + LARG;
+          c.moveTo(R + Math.cos(a) * r0, R + Math.sin(a) * r0);
+          c.lineTo(R + Math.cos(a) * rr, R + Math.sin(a) * rr);
+          c.lineTo(R + Math.cos(a1) * rr, R + Math.sin(a1) * rr);
+          c.lineTo(R + Math.cos(a1) * r0, R + Math.sin(a1) * r0);
+          c.closePath();
+        }
+        c.fill();
+        // o disco liso do centro, como antes
+        c.fillStyle = it.fundo; c.beginPath(); c.arc(R, R, r0, 0, Math.PI * 2); c.fill();
+      });
+      rodando = algum;
+      if (algum) requestAnimationFrame(quadro);
+    }
+    function acordar() { if (!rodando) { rodando = true; requestAnimationFrame(quadro); } }
+    if ("IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) {
+          var it = itens.filter(function (x) { return x.el === en.target; })[0];
+          if (it) it.vis = en.isIntersecting;
+        });
+        acordar();
+      }, { rootMargin: "100px 0px" });
+      itens.forEach(function (it) { obs.observe(it.el); });
+    } else { itens.forEach(function (it) { it.vis = true; }); acordar(); }
+  })();
+
   /* ---------- a aura da meditante (seção Sound Healing): os mesmos raios da logo,
      girando devagar em volta da cabeça e respirando com a trilha ---------- */
   (function () {
