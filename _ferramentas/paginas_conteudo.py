@@ -16,7 +16,7 @@ PAGINAS = {
     "passos_titulo": "Como acontece um banho de som",
     "passos": [
       ("Chegar", "Cada pessoa se acomoda em seu lugar, deitada ou sentada, com conforto. A luz baixa e a respiração preparam o corpo para receber o som."),
-      ("Receber", "Tigelas tibetanas, gongos e sinos entram aos poucos e crescem em camadas. As vibrações envolvem o grupo e conduzem a um relaxamento profundo."),
+      ("Receber", "Os instrumentos entram aos poucos e crescem em camadas. As vibrações envolvem o grupo e conduzem a um relaxamento profundo."),
       ("Integrar", "O som se recolhe e o silêncio volta. Há um tempo para retornar devagar, perceber o corpo e levar a calma para o resto do dia."),
     ],
     "foto2": "grupo-em-banho-de-som-praia-do-forte.webp",

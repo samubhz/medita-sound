@@ -439,3 +439,7 @@ p + p{margin-top:14px}
 .topo__nav a{white-space:nowrap}
 @media (max-width:1380px) and (min-width:981px){.topo__nav{gap:18px}.topo__nav a:not(.botao){letter-spacing:.08em;font-size:.7rem}.topo__nav .botao{padding-inline:16px}}
 @media (max-width:1120px) and (min-width:981px){.topo__nav{gap:12px}.topo__nav a:not(.botao){letter-spacing:.04em;font-size:.66rem}.topo__marca .topo__nome{display:none}}
+
+/* faixa "Cada espaço, um jeito de ouvir" com foto ao fundo */
+.experiencias__abre.faixa--vinho{background:linear-gradient(90deg,rgba(130,18,42,.95) 0%,rgba(149,23,47,.72) 50%,rgba(130,18,42,.95) 100%),url("../assets/img/sound-healing-para-equipes-e-empresas-bahia.webp") center 58%/cover}
+.sobre .foto-degrade img{object-position:50% 8%}

@@ -56,9 +56,9 @@ window.EXPERIENCIAS = [
     resumo: "Uma pausa restauradora para equipes que passam o dia cuidando dos outros.",
     texto: "Sessões exclusivas para colaboradores de hotéis, spas e empresas. O relaxamento profundo favorece a redução da tensão acumulada e traz mais presença e disposição para o dia a dia.",
     topicos: ["Sessões periódicas dentro da programação de bem-estar da equipe.", "Quem vive a experiência apresenta o cuidado com mais propriedade: conhece no próprio corpo aquilo que oferece ao outro. E quem está relaxado, presente e restaurado, trabalha melhor, atende melhor e produz mais."],
-    foto: "sound-healing-para-equipes-e-empresas-bahia.webp",
-    alt: "Equipe deitada em um salão iluminado por velas durante uma sessão de Sound Healing para empresas",
-    foco: "45% 55%",
+    foto: "cuidar-de-quem-cuida-sound-healing-equipes-praia-do-forte.webp",
+    alt: "Grupo deitado em um deque durante uma sessão de Sound Healing para equipes, em Praia do Forte",
+    foco: "50% 62%",
     cor: "ocre",
     beneficios: ["uma pausa real para quem passa o dia cuidando dos outros", "menos tensão acumulada na rotina", "mais presença e disposição no trabalho", "uma equipe que conhece no próprio corpo o cuidado que oferece"]
   }
