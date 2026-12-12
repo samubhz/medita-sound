@@ -440,9 +440,7 @@ p + p{margin-top:14px}
 @media (max-width:1560px) and (min-width:981px){.topo__nav{gap:18px}.topo__nav a:not(.botao){letter-spacing:.08em;font-size:.7rem}.topo__nav .botao{padding-inline:16px}}
 @media (max-width:1120px) and (min-width:981px){.topo__nav{gap:12px}.topo__nav a:not(.botao){letter-spacing:.04em;font-size:.66rem}.topo__marca .topo__nome{display:none}}
 
-/* faixa "Cada espaço, um jeito de ouvir" com foto ao fundo */
-.experiencias__abre.faixa--vinho{background:linear-gradient(90deg,rgba(130,18,42,.95) 0%,rgba(149,23,47,.72) 50%,rgba(130,18,42,.95) 100%),url("../assets/img/sound-healing-para-equipes-e-empresas-bahia.webp") center 58%/cover}
-.sobre .foto-degrade img{object-position:50% 40%}
+.sobre .foto-degrade img{object-position:42% 60%}
 
 /* ============ INSTAGRAM ============ */
 .topo__insta{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid rgba(210,179,98,.5);border-radius:50%;color:var(--ouro-claro);transition:background .3s var(--suave),border-color .3s var(--suave)}
@@ -467,3 +465,4 @@ p + p{margin-top:14px}
 @media (min-width:981px){.topo__nav a.topo__insta:not(.botao){font-size:.72rem;letter-spacing:.1em;padding:10px 18px}}
 @media (max-width:1300px) and (min-width:981px){.topo__nav a.topo__insta:not(.botao){padding:0}}
 @media (max-width:1560px) and (min-width:1301px){.topo__nav a.topo__insta:not(.botao){padding:10px 13px}.topo__nav{gap:16px}}
+@media (max-width:820px){.sobre .foto-degrade img{object-position:42% 38%}}
