@@ -72,7 +72,7 @@ for x, p in paginas:
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body class="pagina">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-whats"{WA_ICON}</symbol></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-whats"{WA_ICON}</symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol></svg>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo rolou" id="topo">
@@ -90,6 +90,7 @@ for x, p in paginas:
       <a href="../../#meditacao">Meditação</a>
       <a href="../../#sobre">Quem somos</a>
       <a href="../../#junte-se">Junte-se a nós</a>
+      <a class="topo__insta" href="https://www.instagram.com/medita.sound/" target="_blank" rel="noopener" aria-label="Instagram da Medita Sound (@medita.sound)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg><span class="topo__insta-texto">Instagram</span></a>
       <a class="botao botao--linha" href="#contato">Fale com a gente</a>
     </nav>
   </header>
@@ -177,6 +178,7 @@ for x, p in paginas:
           <a class="botao" href="{msg}" target="_blank" rel="noopener">Conversar no WhatsApp</a>
         </div>
         <p class="contato__fone">Juliana Santos · (71) 99119-8081</p>
+        <a class="partilha contato__insta" href="https://www.instagram.com/medita.sound/" target="_blank" rel="noopener" aria-label="Instagram da Medita Sound"><span class="partilha__icone" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-insta"/></svg></span><span class="partilha__texto">@medita.sound</span></a>
         <p class="partilha-linha partilha-linha--fim"><span>Conhece alguém que vai amar viver isso?</span>{partilha(share_txt, "Envie esta experiência")}</p>
       </div>
     </section>
@@ -196,6 +198,7 @@ for x, p in paginas:
   <footer class="rodape">
     <img src="../../assets/nome.svg" alt="Medita Sound" width="170" height="20">
     <p>Experiências sonoras. Bem-estar em diferentes espaços e contextos.</p>
+    <a class="rodape__insta" href="https://www.instagram.com/medita.sound/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg>@medita.sound</a>
     <p class="rodape__fim">© <span id="ano"></span> Medita Sound · Praia do Forte, Bahia</p>
   </footer>
   <script src="../../js/pagina.js?v={V}"></script>
