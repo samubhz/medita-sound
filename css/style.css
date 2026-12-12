@@ -429,3 +429,13 @@ p + p{margin-top:14px}
 .cartao__sub{font-weight:600;font-size:1.12rem!important}
 /* destaques também em seminegrito */
 .destaque,.inicio__sub,.rodape p,.partilha-linha > span,.pagina__sub{font-weight:600}
+
+/* ============ JUNTE-SE A NÓS ============ */
+.junte{padding-block:clamp(70px,9vw,110px)}
+.junte__centro{display:flex;flex-direction:column;align-items:center;text-align:center}
+.junte__centro .fio{margin-inline:auto}
+.junte__centro .destaque{max-width:40ch;margin-inline:auto}
+.junte .inicio__acoes{margin-top:18px}
+.topo__nav a{white-space:nowrap}
+@media (max-width:1380px) and (min-width:981px){.topo__nav{gap:18px}.topo__nav a:not(.botao){letter-spacing:.08em;font-size:.7rem}.topo__nav .botao{padding-inline:16px}}
+@media (max-width:1120px) and (min-width:981px){.topo__nav{gap:12px}.topo__nav a:not(.botao){letter-spacing:.04em;font-size:.66rem}.topo__marca .topo__nome{display:none}}

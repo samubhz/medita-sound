@@ -89,6 +89,7 @@ for x, p in paginas:
       <a href="../../#intencoes">Intenções</a>
       <a href="../../#meditacao">Meditação</a>
       <a href="../../#sobre">Quem somos</a>
+      <a href="../../#junte-se">Junte-se a nós</a>
       <a class="botao botao--linha" href="#contato">Fale com a gente</a>
     </nav>
   </header>
