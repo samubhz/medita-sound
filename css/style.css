@@ -422,3 +422,8 @@ p + p{margin-top:14px}
 .pagina__sub{font-weight:600}
 .exp__n,.cartao__n,.intencao__n,.passos li > span{font-weight:600}
 .partilha-linha > span{color:rgba(248,242,231,.92)}
+/* ajuste: intermediário (menor e menos negrito) */
+.destaque{font-weight:500}
+.inicio__sub,.rodape p,.partilha-linha > span,.pagina__sub{font-weight:500}
+.intencao__convite{font-weight:600;font-size:1.15rem}
+.cartao__sub{font-weight:600;font-size:1.12rem!important}
