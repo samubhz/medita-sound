@@ -1,80 +1,58 @@
 /*
-  EXPERIÊNCIAS COM INTENÇÃO
-  -------------------------
+  CADA SOM, UMA INTENÇÃO
+  ----------------------
   Cada cartão da seção "Cada som, uma intenção" sai desta lista.
-  Para mudar um texto, troque entre as aspas. Para tirar uma intenção, apague o bloco { ... }.
+  Para mudar um texto, troque entre as aspas. Para tirar um caminho, apague o bloco { ... }.
   Para acrescentar, copie um bloco e cole antes do último (o "sob medida" fica sempre por último).
 
   campos:
-    nome     -> nome da intenção
-    convite  -> frase curta, em itálico dourado
-    como     -> como a condução trabalha essa intenção
-    ideal    -> para quem / em que momento
-    beneficios -> benefícios que vão na mensagem de compartilhar no WhatsApp
+    nome         -> nome do caminho (elemento)
+    convite      -> frase curta, em itálico dourado
+    como         -> a intenção do caminho
+    instrumentos -> instrumentos usados nesse caminho
+    beneficios   -> o que vai na mensagem de compartilhar no WhatsApp
     sobMedida: true -> cartão de destaque, com botão
 */
 window.INTENCOES = [
   {
-    nome: "Prosperidade",
-    convite: "Um convite para abrir caminhos.",
-    como: "Gongos e tigelas em crescendo, sons brilhantes e uma visualização guiada para aquilo que se quer atrair.",
-    ideal: "Viradas de ano, lançamentos, equipes",
-    beneficios: ["mais confiança para abrir novos caminhos", "clareza sobre o que se quer atrair", "energia renovada para começar projetos"]
+    nome: "Terra",
+    convite: "Raízes, força e ancestralidade.",
+    como: "Uma intenção de enraizamento, presença e conexão com a própria história.",
+    instrumentos: "Tambor xamânico, maracas, chakapa, som de trovão, chacoalho de unhas de carneiro, tambor oceânico, didgeridoo, sino tibetano e handpan.",
+    beneficios: ["enraizamento e presença", "força para sustentar o próprio caminho", "conexão com a própria história"]
   },
   {
-    nome: "Vitalidade",
-    convite: "Para despertar energia e disposição.",
-    como: "Respiração ativa no início, ritmo vivo de tambor e uma integração calma para fechar.",
-    ideal: "Manhãs, retiros, programas de bem-estar",
-    beneficios: ["mais energia e disposição no corpo", "respiração mais ampla e solta", "ânimo para encarar o dia"]
+    nome: "Água",
+    convite: "Fluidez, emoção e purificação.",
+    como: "Uma intenção de relaxar, deixar fluir e renovar as sensações do corpo e da mente.",
+    instrumentos: "Tambor oceânico, chakapa, chacoalho de sementes, pau de chuva, tigela de quartzo, harpa de cristal e handpan.",
+    beneficios: ["relaxamento e fluidez", "espaço para deixar as emoções fluírem", "corpo e mente renovados"]
   },
   {
-    nome: "Alinhamento",
-    convite: "Para voltar ao centro.",
-    como: "Sons graves e contínuos, tigelas em escala e longos silêncios entre um som e outro.",
-    ideal: "Rotinas intensas, spas, viagens",
-    beneficios: ["a sensação de voltar ao próprio centro", "calma em meio à rotina intensa", "corpo e mente desacelerando juntos"]
+    nome: "Fogo",
+    convite: "Transformação, energia e vitalidade.",
+    como: "Uma intenção de despertar a energia interna e abrir espaço para mudanças e novos começos.",
+    instrumentos: "Gongo, didgeridoo, maraca, tambor xamânico, Arkana Kailani, tigelas tibetanas e handpan.",
+    beneficios: ["energia interna desperta", "abertura para mudanças", "impulso para novos começos"]
   },
   {
-    nome: "Clareza",
-    convite: "Para uma mente leve e focada.",
-    como: "Uma sessão mais curta, com sons limpos e agudos e pausas para respirar.",
-    ideal: "Empresas, equipes, decisões importantes",
-    beneficios: ["mente mais leve e silenciosa", "mais foco para pensar e decidir", "uma pausa curta que rende o resto do dia"]
+    nome: "Ar",
+    convite: "Respiração, liberdade e leveza.",
+    como: "Uma intenção de respirar com mais consciência, aliviar a mente e criar espaço interno.",
+    instrumentos: "Chakapa, maraca, som de trovão, sinos harmônicos, flauta nativo-americana, Arkana Kailani, diapasão e handpan.",
+    beneficios: ["respiração mais consciente", "mente mais leve", "espaço interno para respirar"]
   },
   {
-    nome: "Liberação",
-    convite: "Para soltar o que pesa.",
-    como: "Começa intensa, com o gongo, e vai se dissolvendo até o silêncio.",
-    ideal: "Lua cheia, fechamento de ciclos",
-    beneficios: ["alívio do que pesa no corpo e nas emoções", "um jeito gentil de fechar ciclos", "leveza para seguir adiante"]
-  },
-  {
-    nome: "Recomeço",
-    convite: "Para semear um novo ciclo.",
-    como: "Cada pessoa nomeia uma intenção, e o som a acompanha do começo ao fim.",
-    ideal: "Lua nova, Ano-Novo, aniversários",
-    beneficios: ["um momento para nomear o que se quer viver", "a força de uma intenção acompanhada pelo som", "a sensação de começar de novo, por dentro"]
-  },
-  {
-    nome: "Gratidão",
-    convite: "Para celebrar o que foi vivido.",
-    como: "Sons suaves e luminosos, com um fechamento em roda.",
-    ideal: "Encerramentos, eventos, celebrações",
-    beneficios: ["um tempo para reconhecer o que foi vivido", "alegria serena e coração aberto", "celebração com calma e presença"]
-  },
-  {
-    nome: "Conexão",
-    convite: "Para aproximar quem está junto.",
-    como: "Momentos em dupla e em grupo, com instrumentos que se respondem.",
-    ideal: "Casais, famílias, equipes",
-    beneficios: ["mais proximidade com quem está ao lado", "escuta e presença compartilhadas", "laços fortalecidos em uma vivência a dois ou em grupo"]
+    nome: "Éter",
+    convite: "Silêncio, expansão e consciência.",
+    como: "Uma intenção de quietude profunda, escuta do silêncio entre os sons e ampliação da percepção.",
+    instrumentos: "Gongo, harpa de cristal, sino tibetano, tigelas tibetanas, tigela de quartzo, Arkana Kailani, diapasão e handpan.",
+    beneficios: ["quietude profunda", "a escuta do silêncio entre os sons", "percepção ampliada"]
   },
   {
     nome: "Sob medida",
     convite: "Traga a sua intenção.",
-    como: "A partir do seu propósito, do seu espaço e do seu grupo, desenhamos uma experiência única.",
-    ideal: "Hotéis, empresas, eventos e grupos",
+    como: "Se nenhum caminho traduz exatamente o seu momento, a vivência pode ser desenhada a partir da sua intenção, do seu grupo e do seu espaço.",
     sobMedida: true
   }
 ];

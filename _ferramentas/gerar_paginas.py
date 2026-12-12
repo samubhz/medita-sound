@@ -85,10 +85,10 @@ for x, p in paginas:
     </button>
     <nav class="topo__nav" id="nav" aria-label="Principal">
       <a href="../../#sound-healing">Sound Healing</a>
-      <a href="../../#intencoes">Intenções</a>
       <a href="../../#experiencias">Experiências</a>
-      <a href="../../#para-quem">Para quem</a>
-      <a href="../../#sobre">Sobre</a>
+      <a href="../../#intencoes">Intenções</a>
+      <a href="../../#meditacao">Meditação</a>
+      <a href="../../#sobre">Quem somos</a>
       <a class="botao botao--linha" href="#contato">Fale com a gente</a>
     </nav>
   </header>
@@ -114,7 +114,7 @@ for x, p in paginas:
       <div class="arcos arcos--esq" aria-hidden="true"></div>
       <div class="miolo pagina__texto revela">
         <p class="rotulo">A experiência</p>
-        <h2 class="titulo">O que é {e(nome) if x["id"] != "equipes" else "o Para quem cuida"}</h2>
+        <h2 class="titulo">{"Por que " if x["id"] == "equipes" else "O que é "}{e(nome) if x["id"] != "equipes" else "cuidar de quem cuida"}</h2>
         <span class="fio"></span>
         {"".join("<p>" + e(t) + "</p>" for t in p["intro"])}
       </div>

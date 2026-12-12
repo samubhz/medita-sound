@@ -6,12 +6,12 @@ PAGINAS = {
   "sound-healing": {
     "slug": "banho-de-som",
     "titulo_seo": "Banho de Som em Grupo em Praia do Forte | Medita Sound",
-    "descricao": "Banho de som em grupo com tigelas tibetanas, gongos e sinos em Praia do Forte, Bahia. Relaxamento profundo para hotéis, spas, eventos e no espaço da Medita Sound.",
+    "descricao": "Banho de som em grupo com gongos, tigelas tibetanas e instrumentos de alta frequência em Praia do Forte, Bahia. Relaxamento profundo para hotéis, spas, eventos e no espaço da Medita Sound.",
     "h1_extra": "em Praia do Forte",
     "intro": [
-      "O banho de som é a forma mais conhecida de viver o Sound Healing. Deitados e confortáveis, de olhos fechados, os participantes são envolvidos pelos sons e vibrações de tigelas tibetanas, gongos, sinos e outros instrumentos terapêuticos, tocados ao vivo por Juliana Santos e Ricardo Fernandes.",
-      "Não há nada para fazer além de receber. O som chega por todos os lados, o corpo desacelera, a respiração se aprofunda e a mente, aos poucos, silencia. Muitas pessoas descrevem a sensação como um descanso que não encontravam havia muito tempo.",
-      "A vivência acontece no espaço da Medita Sound, em Praia do Forte, e também em hotéis, pousadas, spas, eventos e retiros, em ambientes internos ou ao ar livre, sob as árvores ou à beira da piscina.",
+      "O banho de som é a forma mais conhecida de viver o Sound Healing: uma experiência sonora imersiva, conduzida por sons e vibrações de instrumentos de alta frequência, tocados ao vivo por Juliana Santos e Rick Betancourth.",
+      "Deitados e confortáveis, os participantes são envolvidos em um ambiente tranquilo e acolhedor para receber essa experiência sonora. O som conduz a um relaxamento profundo, favorece a redução do estresse e abre espaço para a percepção do próprio corpo.",
+      "As sessões em grupo são realizadas em hotéis, spas, eventos ou no espaço da Medita Sound, em Praia do Forte. São indicadas para quem busca pausa, descanso, regulação do sistema nervoso, relaxamento e ampliação de consciência.",
     ],
     "passos_titulo": "Como acontece um banho de som",
     "passos": [
@@ -34,9 +34,9 @@ PAGINAS = {
     "descricao": "FlutuaSOM é o banho de som na água da Medita Sound: flutuação em colchões sobre a piscina enquanto tigelas e gongos vibram ao redor. Para hotéis e pousadas na Bahia.",
     "h1_extra": "banho de som na água",
     "intro": [
-      "O FlutuaSOM une três elementos em uma única experiência: flutuação, água e som. Os participantes são acomodados em colchões infláveis sobre a piscina e, enquanto flutuam, recebem o Sound Healing conduzido ao vivo com tigelas tibetanas, gongos e outros instrumentos.",
-      "A água propaga as vibrações de um jeito diferente do ar. O corpo, apoiado e leve, sente o som por inteiro, e a percepção sensorial se amplia de uma forma que não se encontra em uma sessão convencional.",
-      "É uma vivência exclusiva da Medita Sound, pensada para hotéis, pousadas e casas com piscina em Praia do Forte e no Litoral Norte da Bahia. Formato e duração são definidos em conjunto com cada espaço.",
+      "O FlutuaSOM une flutuação, água e som em uma única experiência. Os participantes são acomodados em colchões infláveis sobre a piscina enquanto recebem o Sound Healing, conduzido ao vivo pela Medita Sound.",
+      "A água propaga as vibrações e cria uma percepção sensorial que não se encontra em uma sessão convencional. É uma vivência para relaxar profundamente e perceber o som e o próprio corpo de outro jeito, flutuando sobre a água.",
+      "Pode ser realizada em piscinas de hotéis, residências e espaços parceiros em Praia do Forte e no Litoral Norte da Bahia.",
     ],
     "passos_titulo": "Como acontece o FlutuaSOM",
     "passos": [
@@ -55,13 +55,13 @@ PAGINAS = {
   },
   "equipes": {
     "slug": "sound-healing-para-equipes",
-    "titulo_seo": "Sound Healing para Equipes e Empresas na Bahia | Medita Sound",
+    "titulo_seo": "Cuidar de Quem Cuida: Sound Healing para Equipes | Medita Sound",
     "descricao": "Sessões de Sound Healing para equipes de hotéis, spas e empresas na Bahia. Uma pausa restauradora com banho de som para reduzir a tensão e renovar a disposição.",
-    "h1_extra": "Sound Healing para equipes",
+    "h1_extra": "Sound Healing para equipes e empresas",
     "intro": [
-      "Quem passa o dia cuidando dos outros também precisa de cuidado. O Para quem cuida é uma experiência de Sound Healing criada para colaboradores de hotéis, spas, pousadas e empresas: uma pausa restauradora dentro da rotina de trabalho.",
-      "Em uma sessão de banho de som, a equipe se deita, fecha os olhos e é envolvida pelos sons de tigelas tibetanas, gongos e sinos. O relaxamento profundo favorece a redução da tensão acumulada e devolve presença e disposição para o dia a dia.",
-      "As sessões podem ser periódicas e fazer parte do programa de bem-estar da empresa. E há um ganho a mais para hotéis e spas: quem vive a experiência apresenta o cuidado ao hóspede com muito mais propriedade.",
+      "Cuidar de quem cuida é uma pausa restauradora para equipes que passam o dia cuidando dos outros: sessões exclusivas de Sound Healing para colaboradores de hotéis, spas e empresas.",
+      "O relaxamento profundo favorece a redução da tensão acumulada e traz mais presença e disposição para o dia a dia. As sessões podem ser periódicas, dentro da programação de bem-estar da equipe.",
+      "Quem vive a experiência apresenta o cuidado com mais propriedade: conhece no próprio corpo aquilo que oferece ao outro. E quem está relaxado, presente e restaurado, trabalha melhor, atende melhor e produz mais.",
     ],
     "passos_titulo": "Como acontece na sua empresa",
     "passos": [

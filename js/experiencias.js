@@ -25,14 +25,14 @@ window.EXPERIENCIAS = [
     pagina: "banho-de-som",
     rotulo: "Sound Healing",
     nome: ["Banho de som", "em grupo"],
-    resumo: "Uma experiência sonora imersiva, conduzida por sons e vibrações de instrumentos terapêuticos.",
-    texto: "Deitados e confortáveis, os participantes são envolvidos por tigelas, gongos e sinos. O som conduz a um relaxamento profundo, favorece a redução do estresse e abre espaço para a percepção do próprio corpo.",
-    topicos: ["Sessões em grupo, em hotéis, spas, eventos ou no nosso espaço.", "Indicado para quem busca pausa, descanso e presença."],
+    resumo: "Uma experiência sonora imersiva, conduzida por sons e vibrações de instrumentos de alta frequência.",
+    texto: "Deitados e confortáveis, os participantes são envolvidos em um ambiente tranquilo e acolhedor para receber essa experiência sonora. O som conduz a um relaxamento profundo, favorece a redução do estresse e abre espaço para a percepção do próprio corpo.",
+    topicos: ["Sessões em grupo realizadas em hotéis, spas, eventos ou no nosso espaço.", "Indicado para quem busca pausa, descanso, regulação do sistema nervoso, relaxamento e ampliação de consciência."],
     foto: "banho-de-som-em-grupo-ao-ar-livre-praia-do-forte.webp",
     alt: "Grupo deitado em roda sob as árvores durante um banho de som ao ar livre em Praia do Forte",
     foco: "50% 55%",
     cor: "roxo",
-    beneficios: ["relaxamento profundo do corpo e da mente", "alívio do estresse e da tensão acumulada", "sono mais tranquilo e sensação de leveza", "um momento de presença, longe da pressa do dia"]
+    beneficios: ["relaxamento profundo do corpo e da mente", "redução do estresse e da tensão acumulada", "uma pausa de verdade, longe da pressa do dia", "mais percepção do próprio corpo"]
   },
   {
     id: "flutuasom",
@@ -41,7 +41,7 @@ window.EXPERIENCIAS = [
     nome: ["FlutuaSOM"],
     resumo: "Flutuação, água e som em uma única experiência.",
     texto: "Os participantes são acomodados em colchões infláveis sobre a piscina enquanto recebem o Sound Healing. A água propaga as vibrações e cria uma percepção sensorial que não se encontra em uma sessão convencional.",
-    topicos: ["Uma vivência exclusiva, pensada para hotéis, pousadas e casas com piscina.", "Formato e duração definidos em conjunto com cada espaço."],
+    topicos: ["Pode ser realizada em piscinas de hotéis, residências e espaços parceiros.", "Uma vivência para relaxar profundamente e perceber o som e o próprio corpo de outro jeito, flutuando sobre a água."],
     foto: "flutuasom-banho-de-som-na-piscina-praia-do-forte.webp",
     alt: "Participantes flutuando em colchões na piscina durante o FlutuaSOM, banho de som na água da Medita Sound",
     foco: "40% 72%",
@@ -51,28 +51,15 @@ window.EXPERIENCIAS = [
   {
     id: "equipes",
     pagina: "sound-healing-para-equipes",
-    rotulo: "Sound Healing",
-    nome: ["Para quem cuida"],
+    rotulo: "Sound Healing para equipes",
+    nome: ["Cuidar de", "quem cuida"],
     resumo: "Uma pausa restauradora para equipes que passam o dia cuidando dos outros.",
     texto: "Sessões exclusivas para colaboradores de hotéis, spas e empresas. O relaxamento profundo favorece a redução da tensão acumulada e traz mais presença e disposição para o dia a dia.",
-    topicos: ["Sessões periódicas, dentro da programação de bem-estar da equipe.", "Quem vive a experiência apresenta o cuidado com mais propriedade."],
+    topicos: ["Sessões periódicas dentro da programação de bem-estar da equipe.", "Quem vive a experiência apresenta o cuidado com mais propriedade: conhece no próprio corpo aquilo que oferece ao outro. E quem está relaxado, presente e restaurado, trabalha melhor, atende melhor e produz mais."],
     foto: "sound-healing-para-equipes-e-empresas-bahia.webp",
     alt: "Equipe deitada em um salão iluminado por velas durante uma sessão de Sound Healing para empresas",
     foco: "45% 55%",
     cor: "ocre",
-    beneficios: ["uma pausa real para quem passa o dia cuidando dos outros", "menos tensão e cansaço acumulados na rotina", "mais disposição, foco e bom humor no trabalho", "uma equipe que sente na pele o cuidado que oferece"]
-  },
-  {
-    id: "em-breve",
-    rotulo: "Em breve",
-    nome: ["Novas", "experiências"],
-    resumo: "O som continua se desdobrando em novos formatos.",
-    texto: "Estamos preparando novas vivências sonoras para diferentes espaços e contextos. Fale com a gente para saber das próximas datas.",
-    topicos: [],
-    foto: "condutores-medita-sound-tigelas-e-velas.webp",
-    alt: "Condutores da Medita Sound à noite, entre velas, gongo e tigelas tibetanas",
-    foco: "40% 50%",
-    cor: "vinho",
-    embreve: true
+    beneficios: ["uma pausa real para quem passa o dia cuidando dos outros", "menos tensão acumulada na rotina", "mais presença e disposição no trabalho", "uma equipe que conhece no próprio corpo o cuidado que oferece"]
   }
 ];

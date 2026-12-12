@@ -38,7 +38,7 @@
     li.className = "intencao revela" + (it.sobMedida ? " intencao--sob" : "");
     var msg = encodeURIComponent(it.sobMedida
       ? "Olá, Juliana! Vim pelo site da Medita Sound e quero desenhar uma experiência com uma intenção própria."
-      : "Olá, Juliana! Vim pelo site da Medita Sound e quero uma experiência com a intenção de " + it.nome + ".");
+      : "Olá, Juliana! Vim pelo site da Medita Sound e quero uma experiência com o caminho " + it.nome + " (" + it.convite.replace(/\.$/, "").toLowerCase() + ").");
     if (!it.sobMedida) li.id = "int-" + it.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     li.innerHTML =
       '<a class="intencao__link" target="_blank" rel="noopener" href="' + WHATS + msg + '">' +
@@ -47,7 +47,7 @@
         '<h3 class="intencao__nome">' + it.nome + "</h3>" +
         '<p class="intencao__convite">' + it.convite + "</p>" +
         '<p class="intencao__como">' + it.como + "</p>" +
-        '<p class="intencao__ideal"><span>Ideal para</span>' + it.ideal + "</p>" +
+        (it.instrumentos ? '<p class="intencao__ideal"><span>Instrumentos</span>' + it.instrumentos + "</p>" : "") +
         '<span class="intencao__acao">' + (it.sobMedida ? "Desenhar a minha experiência" : "Quero essa intenção") + "</span>" +
       "</a>";
     if (!it.sobMedida) li.innerHTML +=
@@ -61,10 +61,10 @@
   var SITE = location.protocol.indexOf("http") === 0 ? location.origin + location.pathname : "https://samubhz.github.io/medita-sound/";
   var TEXTOS = {
     som: "Você já viveu um banho de som? Na Medita Sound, tigelas, gongos e sinos conduzem o corpo a um relaxamento profundo e a mente ao silêncio. Lembrei de você ✨\n\n" + SITE + "#sound-healing",
-    intencoes: "Sabia que dá para viver uma experiência de som com intenção? A Medita Sound cria cada vivência a partir de um propósito ✨\n\n" +
-      (window.INTENCOES || []).filter(function (it) { return !it.sobMedida; }).map(function (it) { return "*" + it.nome + "*: " + it.convite.charAt(0).toLowerCase() + it.convite.slice(1); }).join("\n") +
+    intencoes: "Sabia que dá para viver uma experiência de som com intenção? A Medita Sound cria cada vivência a partir de um propósito, inspirada nos elementos ✨\n\n" +
+      (window.INTENCOES || []).filter(function (it) { return !it.sobMedida; }).map(function (it) { return "*" + it.nome + "*: " + it.convite.charAt(0).toLowerCase() + it.convite.slice(1, -1); }).join("\n") +
       "\n\nPensei em você. Qual delas é a sua?\n" + SITE + "#intencoes",
-    sobre: "Quero te apresentar a Medita Sound: Juliana e Ricardo conduzem experiências de Sound Healing em Praia do Forte, em hotéis, empresas e eventos. É daquelas coisas que a gente sente no corpo ✨\n\n" + SITE + "#sobre",
+    sobre: "Quero te apresentar a Medita Sound: Juliana e Rick conduzem experiências de Sound Healing em Praia do Forte, em hotéis, empresas e eventos. É daquelas coisas que a gente sente no corpo ✨\n\n" + SITE + "#sobre",
     site: "Conheci a Medita Sound, experiências de Sound Healing em Praia do Forte: um banho de som para desacelerar, respirar e voltar para si. Lembrei de você ✨\n\n" + SITE
   };
   function textoExp(e) {
@@ -77,7 +77,7 @@
   function textoInt(it) {
     var ben = (it.beneficios || []).map(function (b) { return "• " + b; }).join("\n");
     var id = "int-" + it.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    return "Olha que lindo: uma experiência de som com a intenção de *" + it.nome + "*, da Medita Sound ✨\n\n" + it.convite + " " + it.como +
+    return "Olha que lindo: uma experiência de som com o caminho *" + it.nome + "*, da Medita Sound ✨\n\n" + it.convite + " " + it.como +
       (ben ? "\n\n*O que ela traz:*\n" + ben : "") +
       "\n\nLembrei de você. Dá uma olhada:\n" + SITE + "#" + id;
   }

@@ -403,3 +403,13 @@ p + p{margin-top:14px}
 .exp__mais{align-self:flex-start;margin-top:18px;font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-claro);text-decoration:none;border-bottom:1px solid rgba(210,179,98,.5);padding-bottom:4px}
 .exp__mais:hover{color:var(--creme);border-color:var(--creme)}
 .exp__link{text-decoration:none;color:inherit}.exp__link:hover{color:var(--ouro-claro)}
+
+/* ============ PARA COMPLETAR / MEDITAÇÃO ============ */
+.cartoes--tres{grid-template-columns:repeat(3,1fr)}
+.cartao__sub{font-family:var(--serifa);font-style:italic;color:var(--ouro-claro)!important;font-size:1.1rem!important;margin-bottom:12px}
+.completar .cartao{padding:36px 28px 34px}
+.meditacao .titulo{margin-bottom:0}
+.sobre strong{color:var(--ouro-claro);font-weight:600}
+@media (max-width:980px){.cartoes--tres{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.cartoes--tres{grid-template-columns:1fr}}
+.completar .intencoes__abre .destaque{max-width:46ch}
