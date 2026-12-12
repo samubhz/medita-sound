@@ -413,3 +413,12 @@ p + p{margin-top:14px}
 @media (max-width:980px){.cartoes--tres{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.cartoes--tres{grid-template-columns:1fr}}
 .completar .intencoes__abre .destaque{max-width:46ch}
+
+/* ============ SUBTÍTULOS EM ITÁLICO MAIS LEGÍVEIS ============ */
+.destaque{font-weight:600;letter-spacing:.005em}
+.inicio__sub,.rodape p,.partilha-linha > span{font-weight:600}
+.intencao__convite{font-weight:700;font-size:1.28rem;line-height:1.3;color:var(--ouro-claro)}
+.cartao__sub{font-weight:700;font-size:1.25rem!important}
+.pagina__sub{font-weight:600}
+.exp__n,.cartao__n,.intencao__n,.passos li > span{font-weight:600}
+.partilha-linha > span{color:rgba(248,242,231,.92)}
