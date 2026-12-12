@@ -427,3 +427,5 @@ p + p{margin-top:14px}
 .inicio__sub,.rodape p,.partilha-linha > span,.pagina__sub{font-weight:500}
 .intencao__convite{font-weight:600;font-size:1.15rem}
 .cartao__sub{font-weight:600;font-size:1.12rem!important}
+/* destaques também em seminegrito */
+.destaque,.inicio__sub,.rodape p,.partilha-linha > span,.pagina__sub{font-weight:600}
